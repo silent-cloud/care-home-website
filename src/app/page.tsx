@@ -22,12 +22,13 @@ const Home: React.FC = () => {
 
 	return (
         <div>
-            <Carousel autoplay arrows afterChange={onChange} effect="fade" autoplaySpeed={5000}>
+            <Carousel autoplay afterChange={onChange} effect="fade" autoplaySpeed={5000}>
                 <div>
                     <Image
                         src="/assets/care_home_front_10x4.png"
                         alt="Front view of the care home"
                         width="100%"
+                        preview={false}
                     />
                 </div>
                 <div>
@@ -35,6 +36,7 @@ const Home: React.FC = () => {
                         src="/assets/dining_area1_10x4.png"
                         alt="Dining area of the care home"
                         width="100%"
+                        preview={false}
                     />
                 </div>
                 <div>
@@ -42,6 +44,7 @@ const Home: React.FC = () => {
                         src="/assets/living_room_10x4.png"
                         alt="The living room of the care home"
                         width="100%"
+                        preview={false}
                     />
                 </div>
                 <div>
@@ -49,6 +52,7 @@ const Home: React.FC = () => {
                         src="/assets/bedroom2_1_10x4.png"
                         alt="Bedroom #2 of the care home"
                         width="100%"
+                        preview={false}
                     />
                 </div>
             </Carousel>

@@ -10,16 +10,20 @@ const { Header, Content, Footer } = Layout;
 const { Title } = Typography;
 
 const items: MenuItem[] = [
+    {
+        label: <Link href="/">Home</Link>,
+        key: "home",
+    },
 	{
-		label: "About",
+		label: <Link href="/about">About</Link>,
 		key: "about",
 	},
 	{
-		label: "Contact Us",
+		label: <Link href="/contact">Contact Us</Link>,
 		key: "contactus",
 	},
 	{
-		label: "FAQ",
+		label: <Link href="/faq">FAQ</Link>,
 		key: "faq",
 	},
 	{
@@ -38,7 +42,7 @@ const AntdLayout = ({
 	} = theme.useToken();
 
 	return (
-		<Layout>
+		<Layout style={{ height: "100%" }}>
 			<Header style={{ display: "flex", alignItems: "center" }}>
 				<div className="demo-logo" />
                 <Link href="/">
@@ -51,13 +55,13 @@ const AntdLayout = ({
 					mode="horizontal"
 					defaultSelectedKeys={["2"]}
 					items={items}
-					style={{ flex: 1, minWidth: 0, justifyContent: "flex-end" }}
+					style={{ flex: 1, minWidth: 0, justifyContent: "flex-end", fontSize: "24px" }}
 				/>
 			</Header>
 			<Content>
 				{children}
 			</Content>
-			<Footer style={{ textAlign: "center" }}>
+			<Footer style={{ textAlign: "center", flexGrow: 1 }}>
 				Copyright ©{new Date().getFullYear()} Long Creek Haven Care Home LLC - All Rights Reserved.
             </Footer>
 		</Layout>
