@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import { Button, Card, Row, Col, Image, Typography, Space } from 'antd';
+import { Card, Row, Col, Image, Typography, Space } from 'antd';
 import '@ant-design/v5-patch-for-react-19';
 
 const { Title } = Typography;

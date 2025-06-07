@@ -2,7 +2,7 @@
 import React from "react";
 import Link from "next/link";
 import type { MenuProps } from "antd";
-import { Breadcrumb, Layout, Menu, Typography, theme } from "antd";
+import { Layout, Menu, Typography } from "antd";
 
 type MenuItem = Required<MenuProps>['items'][number];
 
@@ -37,9 +37,6 @@ const AntdLayout = ({
 }: Readonly<{
     children: React.ReactNode;
 }>) => {
-	const {
-		token: { colorBgContainer, borderRadiusLG },
-	} = theme.useToken();
 
 	return (
 		<Layout style={{ height: "100%" }}>

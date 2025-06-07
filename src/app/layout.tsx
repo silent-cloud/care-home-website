@@ -3,9 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 import "./globals.css";
 import React from "react";
-import Link from "next/link";
-import type { MenuProps } from "antd";
-import { Layout, Menu, theme } from "antd";
 import "@ant-design/v5-patch-for-react-19";
 import AntdLayout from "@/app/components/AntdLayout";
 
