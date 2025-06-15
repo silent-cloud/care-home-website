@@ -50,16 +50,21 @@ const Home: React.FC = () => {
                 <Col xl={12}>
                     <Card>
                         <Title level={2}>
-                            At Long Creek Haven Care Home, we provide a warm and welcoming environment for our residents. Our dedicated staff is committed to ensuring the comfort and well-being of each individual. We offer personalized care plans tailored to meet the unique needs of our residents, ensuring they receive the highest quality of care.
-                            Our home is designed to be a safe and comfortable space, with spacious living areas, cozy bedrooms, and a beautiful garden for relaxation. We encourage social interaction and provide various activities to keep our residents engaged and active.
-                            We invite you to explore our services and learn more about how we can support you or your loved ones. For more information, please visit our <Link href="/services">Services</Link> page.
+                            At Long Creek Haven Care Home, we provide a warm and welcoming environment for our residents. 
+                            Our dedicated staff is committed to ensuring the comfort and well-being of each individual. 
+                            We offer personalized care plans tailored to meet the unique needs of our residents, 
+                            ensuring they receive the highest quality of care. Our home is designed to be a safe and comfortable space,
+                            with spacious living areas, and cozy bedrooms for relaxation. We encourage social interaction and 
+                            provide various activities to keep our residents engaged and active. We invite you to explore our 
+                            services and learn more about how we can support you or your loved ones. For more information, 
+                            please visit our <Link href="/services">Services</Link> page.
                         </Title>
                     </Card>
                 </Col>
                 <Col xl={12}>
                     <Card>
                         <Title level={2}>
-                            If you have any questions or would like to schedule a visit, please feel free to reach out to us. You can contact us via email at <a href="mailto:test@test.com"/>
+                            If you have any questions or would like to schedule a visit, please feel free to reach out to us. You can contact us via email at <a href="mailto:test@test.com">test@test.com</a>.
                             We look forward to hearing from you and assisting you in any way we can.
                         </Title>
                     </Card>
