@@ -64,7 +64,7 @@ const Home: React.FC = () => {
                 <Col xl={12}>
                     <Card>
                         <Title level={2}>
-                            If you have any questions or would like to schedule a visit, please feel free to reach out to us. You can contact us via email at <a href="mailto:test@test.com">test@test.com</a>.
+                            If you have any questions or would like to schedule a visit, please feel free to reach out to us. You can contact us via email at <a href="mailto:longcreekhavencarehome@gmail.com">longcreekhavencarehome@gmail.com</a>.
                             We look forward to hearing from you and assisting you in any way we can.
                         </Title>
                     </Card>

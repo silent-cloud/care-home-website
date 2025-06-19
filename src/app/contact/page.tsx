@@ -21,7 +21,7 @@ const ContactUs= () => {
                     <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)" }}>
                         <Space direction="vertical" size='large' style={{ width: '100%' }}>
                             <Title level={1} style={{ textAlign: 'right'}}>We would like to hear from you!</Title>
-                            <Title level={3}>Email us at: <a href="mailto:test@test.com">test@test.com</a></Title>
+                            <Title level={3}>Email us at: <a href="mailto:longcreekhavencarehome@gmail.com">longcreekhavencarehome@gmail.com</a></Title>
                             <Title level={3}>Call us at: 916-555-1234</Title>
                             <Title level={3}>Visit us at: 1415 Long Creek Way, Roseville, CA 95678</Title>
                         </Space>
