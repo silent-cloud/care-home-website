@@ -1,6 +1,5 @@
 'use client';
 import React from 'react';
-import type { Metadata } from "next";
 import { Card, Row, Col, Image, Typography, Space } from 'antd';
 import '@ant-design/v5-patch-for-react-19';
 
@@ -22,7 +21,7 @@ const AboutUsPage = () => {
                         </Text>
                         <Text style={{ fontSize: "24px", lineHeight: "1.5" }}>
                             Residents are encourages to maintain a lifestyle that supports their self-esteem and sense of productivity. All staff work to encourage
-                            a resident's desire to participate and engage in activities, and to look forward to each new day. We seek to simulate physical and mental
+                            a resident&apos;s desire to participate and engage in activities, and to look forward to each new day. We seek to simulate physical and mental
                             capabilities, working to reorganize the unique ways required for each resident to thrive in their environment. To this end, our care team
                             works with residents to find common group interests as well as individual interests and desires. Residents are provided with a variety of
                             interesting and generally challenging activities to fulfill both mental and physical needs.

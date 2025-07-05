@@ -1,6 +1,5 @@
 import React from 'react';
 import type { Metadata } from "next";
-import { Button } from 'antd';
 import '@ant-design/v5-patch-for-react-19';
 import FAQPage from './components/FAQPage';
 

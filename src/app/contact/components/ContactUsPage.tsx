@@ -1,6 +1,5 @@
 'use client';
 import React from 'react';
-import type { Metadata } from "next";
 import { Card, Row, Col, Image, Typography, Space } from 'antd';
 import '@ant-design/v5-patch-for-react-19';
 
