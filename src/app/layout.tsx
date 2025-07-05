@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Roboto, Lexend } from "next/font/google";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 import "./globals.css";
 import React from "react";
 import "@ant-design/v5-patch-for-react-19";
 import AntdLayout from "@/app/components/AntdLayout";
 
+/*
 const geistSans = Geist({
 	variable: "--font-geist-sans",
 	subsets: ["latin"],
@@ -14,6 +15,17 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
 	variable: "--font-geist-mono",
 	subsets: ["latin"],
+});
+*/
+
+const roboto = Roboto({
+    variable: "--font-roboto",
+    subsets: ["latin"],
+});
+
+const lexend = Lexend({
+    variable: "--font-lexend",
+    subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -33,7 +45,7 @@ export default function RootLayout({
 	return (
 		<html lang="en">
 			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+				className={` ${lexend.variable} ${roboto.variable} antialiased`}>
 				<AntdRegistry>
                     <AntdLayout>
                         {children}

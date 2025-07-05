@@ -1,9 +1,9 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-import { Card, Carousel, Image, Typography, Row, Col } from "antd";
+import { Card, Carousel, Image, Typography, Row, Col, Space } from "antd";
 
-const { Title } = Typography;
+const { Title, Text } = Typography;
 
 const Home: React.FC = () => {
 	const onChange = (currentSlide: number) => {
@@ -47,26 +47,42 @@ const Home: React.FC = () => {
                 </div>
             </Carousel>
             <Row gutter={[16, 16]} style={{ marginTop: "20px", padding: "0 20px" }}>
-                <Col xl={12}>
+                <Col xl={24}>
                     <Card>
-                        <Title level={2}>
-                            At Long Creek Haven Care Home, we provide a warm and welcoming environment for our residents. 
-                            Our dedicated staff is committed to ensuring the comfort and well-being of each individual. 
-                            We offer personalized care plans tailored to meet the unique needs of our residents, 
-                            ensuring they receive the highest quality of care. Our home is designed to be a safe and comfortable space,
-                            with spacious living areas, and cozy bedrooms for relaxation. We encourage social interaction and 
-                            provide various activities to keep our residents engaged and active. We invite you to explore our 
-                            services and learn more about how we can support you or your loved ones. For more information, 
-                            please visit our <Link href="/services">Services</Link> page.
-                        </Title>
+                        <Space direction="vertical" size='large' style={{ width: '100%' }}>
+                            <Title level={1} style={{ textAlign: 'center' }}>Our Mission</Title>
+                            <Text style={{ fontSize: "24px", lineHeight: "1.5" }}>
+                                At <b>Long Creek Haven Care Home</b>, our goal is to be on of the most outstanding facilities of its kind in Northern California.
+                                The primary purpose of our program is to provide the utmost level of individual care, safety, and comfort for our residents. We
+                                strive to make our residents feel at home and protected in a safe environment, where their needs are met or exceeded. We promote a
+                                warm, inviting, atmosphere where they can feel free to mingle and develop lasting friendships. We are committed to preserving the dignity
+                                of each invididual, while meeting their physical, emotional, and social needs.
+                            </Text>
+                        </Space>
                     </Card>
                 </Col>
-                <Col xl={12}>
+                <Col xl={24}>
                     <Card>
-                        <Title level={2}>
-                            If you have any questions or would like to schedule a visit, please feel free to reach out to us. You can contact us via email at <a href="mailto:longcreekhavencarehome@gmail.com">longcreekhavencarehome@gmail.com</a>.
-                            We look forward to hearing from you and assisting you in any way we can.
-                        </Title>
+                        <Space direction="vertical" size='large' style={{ width: '100%' }}>
+                            <Text style={{ fontSize: "24px", lineHeight: "1.5" }}>
+                                We provide a warm and welcoming environment for our residents. 
+                                Our dedicated staff is committed to ensuring the comfort and well-being of each individual. 
+                                We offer personalized care plans tailored to meet the unique needs of our residents, 
+                                ensuring they receive the highest quality of care. Our home is designed to be a safe and comfortable space,
+                                with spacious living areas, and cozy bedrooms for relaxation. We encourage social interaction and 
+                                provide various activities to keep our residents engaged and active. We invite you to explore our 
+                                services and learn more about how we can support you or your loved ones. For more information, 
+                                please visit our <Link href="/services">Services</Link> page.
+                            </Text>
+                            <p style={{ fontSize: "24px", lineHeight: "1.5", textAlign: "center" }}>
+                                If you have any questions or would like to schedule a visit, please feel free to reach out to us. You can contact us via email at <a href="mailto:longcreekhavencarehome@gmail.com">longcreekhavencarehome@gmail.com</a>. 
+                                We look forward to hearing from you and assisting you in any way we can.
+                            </p>
+                        </Space>
+                    </Card>
+                </Col>
+                <Col xl={24}>
+                    <Card>
                     </Card>
                 </Col>
             </Row>
