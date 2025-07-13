@@ -43,6 +43,13 @@ const AntdLayout = ({
 	return (
         <ConfigProvider
             theme={{
+                components: {
+                    Carousel: {
+                        dotWidth: 64,
+                        dotActiveWidth: 64,
+                        dotHeight: 8,
+                    },
+                },
                 token: {
                     fontFamily: "Lexend",
                 },
