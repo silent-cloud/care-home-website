@@ -43,11 +43,13 @@ const AboutUsPage = () => {
                                 <Title level={1} style={{ textAlign: 'right'}}>Lita D. Salva, Administrator</Title>
                                 <div style={{  padding: '2%' }}>
                                     <Title level={4}>
-                                        Lorum ipsum dolor sit amet, consectetur adipiscing elit.
-                                        Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                                        Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                                        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-                                        Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                                        Lita D. Salva is the Administrator of the Long Creek Haven Care Home. 
+                                        She has over 20 years of experience in the healthcare field, with a focus on senior care. 
+                                        She is dedicated to providing the highest quality of care and ensuring that each resident feels at home.
+                                        She graduated from Northern Luzon Adventist College in the Philippines with a Bachelor of Science in Nursing.
+
+                                        Lita is a licensed Registered Nurse in the state of California and has worked in various nursing homes.
+                                        Her passion for helping others led her to open Long Creek Haven Care Home, where she can provide personalized care in a home-like environment.
                                     </Title>
                                 </div>
                             </Space>
