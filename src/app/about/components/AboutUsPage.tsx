@@ -28,19 +28,17 @@ const AboutUsPage = () => {
                         </Text>
                     </Space>
                 </Card>
-                <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)" }}>
-                    <Row gutter={[16, 16]} style={{ marginTop: "20px", padding: "0 20px" }}>
-                        <Col xl={12} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                            <Image
-                                src="/assets/lita_picture.jpg"
-                                alt="Picture of Lita, the owner of Long Creek Haven Care Home"
-                                preview={false}
-                                style={{ maxWidth: '100%', borderRadius: '8px', boxShadow: '8px 16px 6px rgba(0, 0, 0, 0.5)' }}
-                            />
-                        </Col>
-                        <Col xl={12}>
-                            <Space direction="vertical" size='large' style={{ width: '100%' }}>
-                                <Title level={1} style={{ textAlign: 'right'}}>Lita D. Salva, Administrator</Title>
+                <Row gutter={[32, 32]}>
+                    <Col xl={12}>
+                        <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)", height: '100%' }}>
+                            <Space direction="vertical" size='large' style={{ alignItems: 'center', width: '100%' }}>
+                                <Title level={1} style={{ textAlign: 'center'}}>Lita D. Salva, Administrator</Title>
+                                <Image
+                                    src="/assets/lita_picture.jpg"
+                                    alt="Picture of Lita, the owner of Long Creek Haven Care Home"
+                                    preview={false}
+                                    style={{ maxWidth: '100%', borderRadius: '8px', boxShadow: '8px 16px 6px rgba(0, 0, 0, 0.5)' }}
+                                />
                                 <div style={{  padding: '2%' }}>
                                     <Title level={4}>
                                         Lita D. Salva is the Administrator of the Long Creek Haven Care Home. 
@@ -48,14 +46,25 @@ const AboutUsPage = () => {
                                         She is dedicated to providing the highest quality of care and ensuring that each resident feels at home.
                                         She graduated from Northern Luzon Adventist College in the Philippines with a Bachelor of Science in Nursing.
 
-                                        Lita is a licensed Registered Nurse in the state of California and has worked in various nursing homes.
+                                        Lita is a licensed CNA in the state of California and has worked in various nursing homes.
                                         Her passion for helping others led her to open Long Creek Haven Care Home, where she can provide personalized care in a home-like environment.
                                     </Title>
                                 </div>
                             </Space>
-                        </Col>
-                    </Row>
-                </Card>
+                        </Card>
+                    </Col>
+                    <Col xl={12}>
+                        <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)", height: '100%' }}>
+                            <Space direction="vertical" size='large' style={{ alignItems: 'center', width: '100%' }}>
+                                <Title level={1} style={{ textAlign: 'center'}}>License</Title>
+                                <Image
+                                    src="/assets/business_license_scaled.png"
+                                    alt="License of Long Creek Haven Care Home"
+                                />
+                            </Space>
+                        </Card>
+                    </Col>
+                </Row>
             </Space>
         </Card>
     )
