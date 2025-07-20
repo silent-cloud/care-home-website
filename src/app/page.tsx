@@ -52,11 +52,11 @@ const Home: React.FC = () => {
                         <Space direction="vertical" size='large' style={{ width: '100%' }}>
                             <Title level={1} style={{ textAlign: 'center' }}>Our Mission</Title>
                             <Text style={{ fontSize: "24px", lineHeight: "1.5" }}>
-                                At <b>Long Creek Haven Care Home</b>, our goal is to be on of the most outstanding facilities of its kind in Northern California.
-                                The primary purpose of our program is to provide the utmost level of individual care, safety, and comfort for our residents. We
-                                strive to make our residents feel at home and protected in a safe environment, where their needs are met or exceeded. We promote a
-                                warm, inviting, atmosphere where they can feel free to mingle and develop lasting friendships. We are committed to preserving the dignity
-                                of each invididual, while meeting their physical, emotional, and social needs.
+                            At <b>Long Creek Haven Care Home</b>, our goal is to be one of the unique outstanding facilities of its kind in Northern California.
+                            Our primary purpose of our program is to provide the utmost level of individual care, safety, and comfort for our residents. 
+                            We are driven to make our residents feel at home and protected in a safe environment, where their needs are met or exceeded. We promote 
+                            an encouraging and homely spirit atmosphere where they can feel free to mingle and develop lasting friendships. We are committed in preserving the dignity
+                             of each individual with respect in meeting their physical, emotional, and social needs.
                             </Text>
                         </Space>
                     </Card>

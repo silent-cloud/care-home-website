@@ -13,18 +13,18 @@ const AboutUsPage = () => {
                     <Space direction="vertical" size='large' style={{ width: '100%' }}>
                         <Title level={1} style={{ textAlign: 'center' }}>Our Mission</Title>
                         <Text style={{ fontSize: "24px", lineHeight: "1.5" }}>
-                            At <b>Long Creek Haven Care Home</b>, our goal is to be on of the most outstanding facilities of its kind in Northern California.
-                            The primary purpose of our program is to provide the utmost level of individual care, safety, and comfort for our residents. We
-                            strive to make our residents feel at home and protected in a safe environment, where their needs are met or exceeded. We promote a
-                            warm, inviting, atmosphere where they can feel free to mingle and develop lasting friendships. We are committed to preserving the dignity
-                            of each invididual, while meeting their physical, emotional, and social needs.
+                            At <b>Long Creek Haven Care Home</b>, our goal is to be one of the unique outstanding facilities of its kind in Northern California.
+                            Our primary purpose of our program is to provide the utmost level of individual care, safety, and comfort for our residents. 
+                            We are driven to make our residents feel at home and protected in a safe environment, where their needs are met or exceeded. We promote 
+                            an encouraging and homely spirit atmosphere where they can feel free to mingle and develop lasting friendships. We are committed in preserving the dignity
+                             of each individual with respect in meeting their physical, emotional, and social needs.
                         </Text>
                         <Text style={{ fontSize: "24px", lineHeight: "1.5" }}>
-                            Residents are encourages to maintain a lifestyle that supports their self-esteem and sense of productivity. All staff work to encourage
+                            Our residents are encouraged to maintain a lifestyle that supports their self-esteem and sense of well being. All staff work to encourage
                             a resident&apos;s desire to participate and engage in activities, and to look forward to each new day. We seek to simulate physical and mental
                             capabilities, working to reorganize the unique ways required for each resident to thrive in their environment. To this end, our care team
                             works with residents to find common group interests as well as individual interests and desires. Residents are provided with a variety of
-                            interesting and generally challenging activities to fulfill both mental and physical needs.
+                            interesting and generally challenging activities to fulfill both mental, physical, and spiritual needs.
                         </Text>
                     </Space>
                 </Card>
