@@ -9,6 +9,7 @@ const Home: React.FC = () => {
 	const onChange = (currentSlide: number) => {
 		console.log(currentSlide);
 	};
+    let currentDate = Date.now();
 
 	return (
         <div>
@@ -47,10 +48,12 @@ const Home: React.FC = () => {
                 </div>
             </Carousel>
             {
+                (currentDate < new Date("2025-12-01").getTime()) && (
+                    <Row style={{ justifyContent: 'center' }}>
+                        <Text className={ "blinking" } style={{ fontSize: "48px", fontWeight: "bold" }}>UNDER NEW MANAGEMENT</Text>
+                    </Row>
+                )
             }
-            <Row style={{ justifyContent: 'center' }}>
-                <Text style={{ fontSize: "48px", fontWeight: "bold" }}>UNDER NEW MANAGEMENT</Text>
-            </Row>
             <Row gutter={[16, 16]} style={{ marginTop: "20px", padding: "0 20px" }}>
                 <Col xl={24}>
                     <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)" }}>
