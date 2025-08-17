@@ -44,8 +44,7 @@ export default function RootLayout({
 
 	return (
 		<html lang="en">
-			<body
-				className={` ${lexend.variable} ${roboto.variable} antialiased`}>
+			<body className={` ${lexend.variable} ${roboto.variable} antialiased`}>
 				<AntdRegistry>
                     <AntdLayout>
                         {children}
