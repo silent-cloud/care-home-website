@@ -5,6 +5,7 @@ import "./globals.css";
 import React from "react";
 import "@ant-design/v5-patch-for-react-19";
 import AntdLayout from "@/app/components/AntdLayout";
+import { Analytics } from "@vercel/analytics/next"
 
 /*
 const geistSans = Geist({
@@ -48,6 +49,7 @@ export default function RootLayout({
 				<AntdRegistry>
                     <AntdLayout>
                         {children}
+                        <Analytics />
                     </AntdLayout>
                 </AntdRegistry>
 			</body>
