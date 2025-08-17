@@ -2,13 +2,12 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import type { MenuProps } from "antd";
-import { Layout, Menu, Typography, ConfigProvider, Image } from "antd";
+import { Layout, Menu, ConfigProvider, Image } from "antd";
 import { MenuOutlined } from "@ant-design/icons";
 
 type MenuItem = Required<MenuProps>['items'][number];
 
 const { Header, Content, Footer } = Layout;
-const { Title } = Typography;
 
 const items: MenuItem[] = [
     {

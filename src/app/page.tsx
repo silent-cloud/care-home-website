@@ -9,7 +9,7 @@ const Home: React.FC = () => {
 	const onChange = (currentSlide: number) => {
 		console.log(currentSlide);
 	};
-    let currentDate = Date.now();
+    const currentDate = Date.now();
 
 	return (
         <div>
