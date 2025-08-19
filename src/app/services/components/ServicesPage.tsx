@@ -10,12 +10,40 @@ const ServicesPage = () => {
         <div style={{ padding: '20px' }}>
             <Row gutter={[16, 16]} style={{ marginTop: "20px", padding: "0 20px" }}>
                 <Col xl={12}>
-                    <Image
-                        src="/assets/care_home_front_3x2.png"
-                        alt="Front view of the care home"
-                        width="100%"
-                        preview={false}
-                    />
+                    <Row gutter={[16, 8]}>
+                        <Col xl={12}>
+                            <Image
+                                src="/assets/bedroom2_2.png"
+                                alt="Front view of the care home"
+                                width="100%"
+                                preview={false}
+                            />
+                        </Col>
+                        <Col xl={12}>
+                            <Image
+                                src="/assets/bathroom2_2.png"
+                                alt="Front view of the care home"
+                                width="100%"
+                                preview={false}
+                            />
+                        </Col>
+                        <Col xl={12}>
+                            <Image
+                                src="/assets/dining_area2.png"
+                                alt="Front view of the care home"
+                                width="100%"
+                                preview={false}
+                            />
+                        </Col>
+                        <Col xl={12}>
+                            <Image
+                                src="/assets/living_room4x3.png"
+                                alt="Front view of the care home"
+                                width="100%"
+                                preview={false}
+                            />
+                        </Col>
+                    </Row>
                 </Col>
                 <Col xl={12}>
                     <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)" }}>

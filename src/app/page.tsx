@@ -97,12 +97,40 @@ const Home: React.FC = () => {
                     <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)", height: '100%' }}>
                         <Space direction="vertical" size='large' style={{ width: '100%' }}>
                             <Title level={1} style={{ textAlign: 'center'}}>Services</Title>
-                            <Image
-                                src="/assets/care_home_front_3x2.png"
-                                alt="Front view of the care home"
-                                width="100%"
-                                preview={false}
-                            />
+                            <Row gutter={[16, 8]}>
+                                <Col xl={12}>
+                                    <Image
+                                        src="/assets/bedroom2_2.png"
+                                        alt="Front view of the care home"
+                                        width="100%"
+                                        preview={false}
+                                    />
+                                </Col>
+                                <Col xl={12}>
+                                    <Image
+                                        src="/assets/bathroom2_2.png"
+                                        alt="Front view of the care home"
+                                        width="100%"
+                                        preview={false}
+                                    />
+                                </Col>
+                                <Col xl={12}>
+                                    <Image
+                                        src="/assets/dining_area2.png"
+                                        alt="Front view of the care home"
+                                        width="100%"
+                                        preview={false}
+                                    />
+                                </Col>
+                                <Col xl={12}>
+                                    <Image
+                                        src="/assets/living_room4x3.png"
+                                        alt="Front view of the care home"
+                                        width="100%"
+                                        preview={false}
+                                    />
+                                </Col>
+                            </Row>
                             <div style={{  padding: '2%', width: '100%' }}>
                                 <Title level={1} style={{ textAlign: 'center' }}>Assist with Daily Living</Title>
                                 <ul className={"list-disc list-inside"}>
