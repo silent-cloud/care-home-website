@@ -7,7 +7,7 @@ const { Title } = Typography;
 
 const ContactUsPage = () => {
     return (
-        <Card>
+        <div style={{ padding: '20px' }}>
             <Row gutter={[16, 16]} style={{ marginTop: "20px", padding: "0 20px" }}>
                 <Col xl={12}>
                     <Image
@@ -29,7 +29,7 @@ const ContactUsPage = () => {
                     </Card>
                 </Col>
             </Row>
-        </Card>
+        </div>
     )
 }
 

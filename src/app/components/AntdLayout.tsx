@@ -1,13 +1,13 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import type { MenuProps } from "antd";
-import { Layout, Menu, Typography, ConfigProvider } from "antd";
+import { Layout, Menu, ConfigProvider, Image } from "antd";
+import { MenuOutlined } from "@ant-design/icons";
 
 type MenuItem = Required<MenuProps>['items'][number];
 
 const { Header, Content, Footer } = Layout;
-const { Title } = Typography;
 
 const items: MenuItem[] = [
     {
@@ -39,6 +39,11 @@ const AntdLayout = ({
 }: Readonly<{
     children: React.ReactNode;
 }>) => {
+    const [current, setCurrent] = useState("home");
+
+    const onClick: MenuProps['onClick'] = (e) => {
+        setCurrent(e.key);
+    };
 
 	return (
         <ConfigProvider
@@ -49,32 +54,44 @@ const AntdLayout = ({
                         dotActiveWidth: 64,
                         dotHeight: 8,
                     },
+                    Layout: {
+                        headerBg: "#A8D4AD",
+                        footerBg: "#A8D4AD",
+                    },
+                    Menu: {
+                        itemBg: "#A8D4AD",
+                        itemColor: "#546a57",
+                        horizontalItemSelectedColor: "#546a57",
+                    }
                 },
                 token: {
                     fontFamily: "Lexend",
                 },
             }}
         >
-            <Layout style={{ height: "100%" }}>
-                <Header style={{ display: "flex", alignItems: "center" }}>
-                    <div className="demo-logo" />
-                    <Link href="/">
-                        <Title level={3} style={{ color: "white", margin: 0, flex: 1 }}>
-                            Long Creek Haven Care Home
-                        </Title>
+            <Layout style={{ minHeight: "100vh" }}>
+                <Header style={{ display: "flex", alignItems: "center", position: "sticky", top: 0, zIndex: 1000, width: "100%", height: "90px" }}>
+                    <Link href="/" style={{ display: "flex", alignItems: "center", marginRight: "auto" }}>
+                        <Image
+                            onClick={() => setCurrent("home")}
+                            src="/logo.png"
+                            alt="Long Creek Haven Care Home Logo"
+                            preview={false}
+                        />
                     </Link>
                     <Menu
-                        theme="dark"
+                        onClick={onClick}
                         mode="horizontal"
-                        defaultSelectedKeys={["2"]}
+                        selectedKeys={[current]}
                         items={items}
-                        style={{ flex: 1, minWidth: 0, justifyContent: "flex-end", fontSize: "24px" }}
+                        style={{ flex: 1, minWidth: 0, justifyContent: "flex-end", fontSize: "24px", border: "none" }}
+                        overflowedIndicator={<MenuOutlined style={{ fontSize: "24px", color: "#546a57" }} />}
                     />
                 </Header>
                 <Content>
                     {children}
                 </Content>
-                <Footer style={{ textAlign: "center", flexGrow: 1 }}>
+                <Footer style={{ textAlign: "center" }}>
                     Copyright ©{new Date().getFullYear()} Long Creek Haven Care Home, LLC - All Rights Reserved.
                 </Footer>
             </Layout>

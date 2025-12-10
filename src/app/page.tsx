@@ -9,6 +9,7 @@ const Home: React.FC = () => {
 	const onChange = (currentSlide: number) => {
 		console.log(currentSlide);
 	};
+    const currentDate = Date.now();
 
 	return (
         <div>
@@ -23,7 +24,7 @@ const Home: React.FC = () => {
                 </div>
                 <div>
                     <Image
-                        src="/assets/dining_area1_10x4.png"
+                        src="/assets/dining_area2_10x4.png"
                         alt="Dining area of the care home"
                         width="100%"
                         preview={false}
@@ -46,17 +47,24 @@ const Home: React.FC = () => {
                     />
                 </div>
             </Carousel>
+            {
+                (currentDate < new Date("2025-12-01").getTime()) && (
+                    <Row style={{ justifyContent: 'center' }}>
+                        <Text className={ "blinking" } style={{ fontSize: "48px", fontWeight: "bold" }}>UNDER NEW MANAGEMENT</Text>
+                    </Row>
+                )
+            }
             <Row gutter={[16, 16]} style={{ marginTop: "20px", padding: "0 20px" }}>
                 <Col xl={24}>
                     <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)" }}>
                         <Space direction="vertical" size='large' style={{ width: '100%' }}>
                             <Title level={1} style={{ textAlign: 'center' }}>Our Mission</Title>
                             <Text style={{ fontSize: "24px", lineHeight: "1.5" }}>
-                            At <b>Long Creek Haven Care Home</b>, our goal is to be one of the unique outstanding facilities of its kind in Northern California.
-                            Our primary purpose of our program is to provide the utmost level of individual care, safety, and comfort for our residents. 
-                            We are driven to make our residents feel at home and protected in a safe environment, where their needs are met or exceeded. We promote 
-                            an encouraging and homely spirit atmosphere where they can feel free to mingle and develop lasting friendships. We are committed in preserving the dignity
-                             of each individual with respect in meeting their physical, emotional, and social needs.
+                                At <b>Long Creek Haven Care Home</b>, our goal is to be one of the unique outstanding facilities of its kind in Northern California. 
+                                Our primary purpose of our program is to provide the utmost level of individual care, safety, and comfort for our residents. We 
+                                are driven to make our residents feel at home and protected in a safe environment, where their needs are met or exceeded. We promote 
+                                an encourage home like spirit atmosphere where they can feel free to mingle and develop lasting friendships. We are committed in 
+                                preserving the dignity of each individual with respect in meeting their physical, emotional, and social needs.
                             </Text>
                         </Space>
                     </Card>
@@ -84,17 +92,45 @@ const Home: React.FC = () => {
                     </Card>
                 </Col>
             </Row>
-            <Row gutter={[32, 16]} style={{ marginTop: "20px", padding: "0 20px" }}>
+            <Row gutter={[32, 16]} style={{ marginTop: "20px", padding: "0 20px", marginBottom: "20px" }}>
                 <Col xl={12}>
                     <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)", height: '100%' }}>
                         <Space direction="vertical" size='large' style={{ width: '100%' }}>
                             <Title level={1} style={{ textAlign: 'center'}}>Services</Title>
-                            <Image
-                                src="/assets/care_home_front_3x2.png"
-                                alt="Front view of the care home"
-                                width="100%"
-                                preview={false}
-                            />
+                            <Row gutter={[16, 8]}>
+                                <Col xl={12}>
+                                    <Image
+                                        src="/assets/bedroom2_2.png"
+                                        alt="Front view of the care home"
+                                        width="100%"
+                                        preview={false}
+                                    />
+                                </Col>
+                                <Col xl={12}>
+                                    <Image
+                                        src="/assets/bathroom2_2.png"
+                                        alt="Front view of the care home"
+                                        width="100%"
+                                        preview={false}
+                                    />
+                                </Col>
+                                <Col xl={12}>
+                                    <Image
+                                        src="/assets/dining_area2.png"
+                                        alt="Front view of the care home"
+                                        width="100%"
+                                        preview={false}
+                                    />
+                                </Col>
+                                <Col xl={12}>
+                                    <Image
+                                        src="/assets/living_room4x3.png"
+                                        alt="Front view of the care home"
+                                        width="100%"
+                                        preview={false}
+                                    />
+                                </Col>
+                            </Row>
                             <div style={{  padding: '2%', width: '100%' }}>
                                 <Title level={1} style={{ textAlign: 'center' }}>Assist with Daily Living</Title>
                                 <ul className={"list-disc list-inside"}>
