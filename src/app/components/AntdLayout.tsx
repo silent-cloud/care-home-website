@@ -41,7 +41,7 @@ const AntdLayout = ({
 }>) => {
     const [current, setCurrent] = useState("home");
 
-    const onClick: MenuProps['onClick'] = (e) => {
+    const onClick: MenuProps['onClick'] = (e: { key: React.SetStateAction<string>; }) => {
         setCurrent(e.key);
     };
 

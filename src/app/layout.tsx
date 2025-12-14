@@ -3,7 +3,6 @@ import { Roboto, Lexend } from "next/font/google";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 import "./globals.css";
 import React from "react";
-import "@ant-design/v5-patch-for-react-19";
 import AntdLayout from "@/app/components/AntdLayout";
 import { Analytics } from "@vercel/analytics/next"
 

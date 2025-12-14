@@ -47,17 +47,10 @@ const Home: React.FC = () => {
                     />
                 </div>
             </Carousel>
-            {
-                (currentDate < new Date("2025-12-01").getTime()) && (
-                    <Row style={{ justifyContent: 'center' }}>
-                        <Text className={ "blinking" } style={{ fontSize: "48px", fontWeight: "bold" }}>UNDER NEW MANAGEMENT</Text>
-                    </Row>
-                )
-            }
             <Row gutter={[16, 16]} style={{ marginTop: "20px", padding: "0 20px" }}>
                 <Col xl={24}>
                     <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)" }}>
-                        <Space direction="vertical" size='large' style={{ width: '100%' }}>
+                        <Space orientation="vertical" size='large' style={{ width: '100%' }}>
                             <Title level={1} style={{ textAlign: 'center' }}>Our Mission</Title>
                             <Text style={{ fontSize: "24px", lineHeight: "1.5" }}>
                                 At <b>Long Creek Haven Care Home</b>, our goal is to be one of the unique outstanding facilities of its kind in Northern California. 
@@ -73,7 +66,7 @@ const Home: React.FC = () => {
             <Row gutter={[16, 16]} style={{ marginTop: "20px", padding: "0 20px" }}>
                 <Col xl={24}>
                     <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)" }}>
-                        <Space direction="vertical" size='large' style={{ width: '100%' }}>
+                        <Space orientation="vertical" size='large' style={{ width: '100%' }}>
                             <Text style={{ fontSize: "24px", lineHeight: "1.5" }}>
                                 We provide a warm and welcoming environment for our residents. 
                                 Our dedicated staff is committed to ensuring the comfort and well-being of each individual. 
@@ -95,7 +88,7 @@ const Home: React.FC = () => {
             <Row gutter={[32, 16]} style={{ marginTop: "20px", padding: "0 20px", marginBottom: "20px" }}>
                 <Col xl={12}>
                     <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)", height: '100%' }}>
-                        <Space direction="vertical" size='large' style={{ width: '100%' }}>
+                        <Space orientation="vertical" size='large' style={{ width: '100%' }}>
                             <Title level={1} style={{ textAlign: 'center'}}>Services</Title>
                             <Row gutter={[16, 8]}>
                                 <Col xl={12}>
@@ -146,7 +139,7 @@ const Home: React.FC = () => {
                 </Col>
                 <Col xl={12}>
                     <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)", height: '100%' }}>
-                        <Space direction="vertical" size='large' style={{ alignItems: 'center', width: '100%' }}>
+                        <Space orientation="vertical" size='large' style={{ alignItems: 'center', width: '100%' }}>
                             <Title level={1} style={{ textAlign: 'center'}}>License</Title>
                             <Image
                                 src="/assets/business_license_scaled.png"

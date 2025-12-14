@@ -1,7 +1,6 @@
 'use client';
 import React from 'react';
 import { Card, Row, Col, Image, Typography, Space } from 'antd';
-import '@ant-design/v5-patch-for-react-19';
 
 const { Title } = Typography;
 
@@ -19,7 +18,7 @@ const ContactUsPage = () => {
                 </Col>
                 <Col xl={12}>
                     <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)" }}>
-                        <Space direction="vertical" size='large' style={{ width: '100%' }}>
+                        <Space orientation="vertical" size='large' style={{ width: '100%' }}>
                             <Title level={1} style={{ textAlign: 'right'}}>We would like to hear from you!</Title>
                             <Title level={3}>Email us at: <a href="mailto:longcreekhavencarehome@gmail.com">longcreekhavencarehome@gmail.com</a></Title>
                             <Title level={3}>Call us at: 916-772-6224</Title>

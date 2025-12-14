@@ -1,16 +1,15 @@
 'use client';
 import React from 'react';
 import { Card, Row, Col, Image, Typography, Space } from 'antd';
-import '@ant-design/v5-patch-for-react-19';
 
 const { Title, Text } = Typography;
 
 const AboutUsPage = () => {
     return (
         <div style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)", padding: '5%' }}>
-            <Space direction="vertical" size='large' style={{ width: '100%' }}>
+            <Space orientation="vertical" size='large' style={{ width: '100%' }}>
                 <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)" }}>
-                    <Space direction="vertical" size='large' style={{ width: '100%' }}>
+                    <Space orientation="vertical" size='large' style={{ width: '100%' }}>
                         <Title level={1} style={{ textAlign: 'center' }}>Our Mission</Title>
                         <Text style={{ fontSize: "24px", lineHeight: "1.5" }}>
                             At <b>Long Creek Haven Care Home</b>, our goal is to be one of the unique outstanding facilities of its kind in Northern California. 
@@ -31,7 +30,7 @@ const AboutUsPage = () => {
                 <Row gutter={[32, 32]}>
                     <Col xl={12}>
                         <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)", height: '100%' }}>
-                            <Space direction="vertical" size='large' style={{ alignItems: 'center', width: '100%' }}>
+                            <Space orientation="vertical" size='large' style={{ alignItems: 'center', width: '100%' }}>
                                 <Title level={1} style={{ textAlign: 'center'}}>Lita D. Salva, Administrator</Title>
                                 <Image
                                     src="/assets/lita_picture.jpg"
@@ -55,7 +54,7 @@ const AboutUsPage = () => {
                     </Col>
                     <Col xl={12}>
                         <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)", height: '100%' }}>
-                            <Space direction="vertical" size='large' style={{ alignItems: 'center', width: '100%' }}>
+                            <Space orientation="vertical" size='large' style={{ alignItems: 'center', width: '100%' }}>
                                 <Title level={1} style={{ textAlign: 'center'}}>License</Title>
                                 <Image
                                     src="/assets/business_license_scaled.png"

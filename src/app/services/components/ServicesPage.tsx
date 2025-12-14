@@ -1,6 +1,5 @@
 'use client'
 import React from 'react';
-import '@ant-design/v5-patch-for-react-19';
 import { Card, Row, Col, Image, Typography, Space } from 'antd';
 
 const { Title } = Typography;
@@ -47,7 +46,7 @@ const ServicesPage = () => {
                 </Col>
                 <Col xl={12}>
                     <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)" }}>
-                        <Space direction="vertical" size='large' style={{ width: '100%' }}>
+                        <Space orientation="vertical" size='large' style={{ width: '100%' }}>
                             <Title level={1} style={{ textAlign: 'left' }}>Assist with Daily Living</Title>
                             <ul className={"list-disc list-inside"}>
                                 <li>Assistance with bathing, dressing, grooming, and personal hygiene</li>
