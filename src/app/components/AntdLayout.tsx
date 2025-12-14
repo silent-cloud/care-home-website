@@ -70,7 +70,7 @@ const AntdLayout = ({
             }}
         >
             <Layout style={{ minHeight: "100vh" }}>
-                <Header style={{ display: "flex", alignItems: "center", position: "sticky", top: 0, zIndex: 1000, width: "100%", height: "90px" }}>
+                <Header style={{ display: "flex", alignItems: "center", position: "sticky", top: 0, zIndex: 1000, width: "100%", height: "90px", boxShadow: "0 2px 8px rgba(0, 0, 0, 0.8)" }}>
                     <Link href="/" style={{ display: "flex", alignItems: "center", marginRight: "auto" }}>
                         <Image
                             onClick={() => setCurrent("home")}
@@ -84,14 +84,14 @@ const AntdLayout = ({
                         mode="horizontal"
                         selectedKeys={[current]}
                         items={items}
-                        style={{ flex: 1, minWidth: 0, justifyContent: "flex-end", fontSize: "24px", border: "none" }}
+                        style={{ flex: 1, minWidth: 0, justifyContent: "flex-end", fontSize: "24px", border: "none"}}
                         overflowedIndicator={<MenuOutlined style={{ fontSize: "24px", color: "#546a57" }} />}
                     />
                 </Header>
                 <Content>
                     {children}
                 </Content>
-                <Footer style={{ textAlign: "center" }}>
+                <Footer style={{ textAlign: "center", boxShadow: "0 2px 8px rgba(0, 0, 0, 0.8)" }}>
                     Copyright ©{new Date().getFullYear()} Long Creek Haven Care Home, LLC - All Rights Reserved.
                 </Footer>
             </Layout>
