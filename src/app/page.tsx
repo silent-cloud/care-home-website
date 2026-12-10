@@ -9,11 +9,11 @@ const Home: React.FC = () => {
 	const onChange = (currentSlide: number) => {
 		console.log(currentSlide);
 	};
-    const currentDate = Date.now();
+    //const currentDate = Date.now();
 
 	return (
-        <div>
-            <Carousel autoplay afterChange={onChange} effect="fade" autoplaySpeed={5000}>
+        <div className="home-page">
+            <Carousel className="home-carousel" autoplay afterChange={onChange} effect="fade" autoplaySpeed={5000}>
                 <div>
                     <Image
                         src="/assets/care_home_front_10x4.png"
@@ -47,12 +47,12 @@ const Home: React.FC = () => {
                     />
                 </div>
             </Carousel>
-            <Row gutter={[16, 16]} style={{ marginTop: "20px", padding: "0 20px" }}>
+            <Row className="home-content" gutter={[16, 16]} style={{ marginTop: "24px" }}>
                 <Col xl={24}>
-                    <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)" }}>
+                    <Card>
                         <Space orientation="vertical" size='large' style={{ width: '100%' }}>
                             <Title level={1} style={{ textAlign: 'center' }}>Our Mission</Title>
-                            <Text style={{ fontSize: "24px", lineHeight: "1.5" }}>
+                            <Text className="home-copy">
                                 At <b>Long Creek Haven Care Home</b>, our goal is to be one of the unique outstanding facilities of its kind in Northern California. 
                                 Our primary purpose of our program is to provide the utmost level of individual care, safety, and comfort for our residents. We 
                                 are driven to make our residents feel at home and protected in a safe environment, where their needs are met or exceeded. We promote 
@@ -63,11 +63,11 @@ const Home: React.FC = () => {
                     </Card>
                 </Col>
             </Row>
-            <Row gutter={[16, 16]} style={{ marginTop: "20px", padding: "0 20px" }}>
+            <Row className="home-content" gutter={[16, 16]} style={{ marginTop: "20px" }}>
                 <Col xl={24}>
-                    <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)" }}>
+                    <Card>
                         <Space orientation="vertical" size='large' style={{ width: '100%' }}>
-                            <Text style={{ fontSize: "24px", lineHeight: "1.5" }}>
+                            <Text className="home-copy">
                                 We provide a warm and welcoming environment for our residents. 
                                 Our dedicated staff is committed to ensuring the comfort and well-being of each individual. 
                                 We offer personalized care plans tailored to meet the unique needs of our residents, 
@@ -77,7 +77,7 @@ const Home: React.FC = () => {
                                 services and learn more about how we can support you or your loved ones. For more information, 
                                 please visit our <Link href="/services">Services</Link> page.
                             </Text>
-                            <p style={{ fontSize: "24px", lineHeight: "1.5", textAlign: "center" }}>
+                            <p className="home-copy" style={{ textAlign: "center" }}>
                                 If you have any questions or would like to schedule a visit, please feel free to reach out to us. You can contact us via email at <a href="mailto:longcreekhavencarehome@gmail.com">longcreekhavencarehome@gmail.com</a>. 
                                 We look forward to hearing from you and assisting you in any way we can.
                             </p>
@@ -85,48 +85,52 @@ const Home: React.FC = () => {
                     </Card>
                 </Col>
             </Row>
-            <Row gutter={[32, 16]} style={{ marginTop: "20px", padding: "0 20px", marginBottom: "20px" }}>
-                <Col xl={12}>
-                    <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)", height: '100%' }}>
+            <Row className="home-content" gutter={[32, 16]} style={{ marginTop: "20px", marginBottom: "20px" }}>
+                <Col xs={24} lg={12}>
+                    <Card style={{ height: '100%' }}>
                         <Space orientation="vertical" size='large' style={{ width: '100%' }}>
                             <Title level={1} style={{ textAlign: 'center'}}>Services</Title>
                             <Row gutter={[16, 8]}>
-                                <Col xl={12}>
+                                <Col xs={12}>
                                     <Image
                                         src="/assets/bedroom2_2.png"
-                                        alt="Front view of the care home"
+                                        alt="Bedroom in the care home"
                                         width="100%"
                                         preview={false}
+                                        className="site-image"
                                     />
                                 </Col>
-                                <Col xl={12}>
+                                <Col xs={12}>
                                     <Image
                                         src="/assets/bathroom2_2.png"
-                                        alt="Front view of the care home"
+                                        alt="Bathroom in the care home"
                                         width="100%"
                                         preview={false}
+                                        className="site-image"
                                     />
                                 </Col>
-                                <Col xl={12}>
+                                <Col xs={12}>
                                     <Image
                                         src="/assets/dining_area2.png"
-                                        alt="Front view of the care home"
+                                        alt="Dining area in the care home"
                                         width="100%"
                                         preview={false}
+                                        className="site-image"
                                     />
                                 </Col>
-                                <Col xl={12}>
+                                <Col xs={12}>
                                     <Image
                                         src="/assets/living_room4x3.png"
-                                        alt="Front view of the care home"
+                                        alt="Living room in the care home"
                                         width="100%"
                                         preview={false}
+                                        className="site-image"
                                     />
                                 </Col>
                             </Row>
                             <div style={{  padding: '2%', width: '100%' }}>
                                 <Title level={1} style={{ textAlign: 'center' }}>Assist with Daily Living</Title>
-                                <ul className={"list-disc list-inside"}>
+                                <ul className={"list-disc list-inside site-list"}>
                                     <li>Assistance with bathing, dressing, grooming, and personal hygiene</li>
                                     <li>Medication management and reminders</li>
                                     <li>Meal preparation and dietary assistance</li>
@@ -137,8 +141,8 @@ const Home: React.FC = () => {
                         </Space>
                     </Card>
                 </Col>
-                <Col xl={12}>
-                    <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)", height: '100%' }}>
+                <Col xs={24} lg={12}>
+                    <Card style={{ height: '100%' }}>
                         <Space orientation="vertical" size='large' style={{ alignItems: 'center', width: '100%' }}>
                             <Title level={1} style={{ textAlign: 'center'}}>License</Title>
                             <Image

@@ -32,6 +32,10 @@ const items: MenuItem[] = [
 		key: "faq",
 	},
     */
+    {
+        label: <Link href="/login">Login</Link>,
+        key: "login",
+    }
 ];
 
 const AntdLayout = ({
@@ -54,24 +58,22 @@ const AntdLayout = ({
                         dotActiveWidth: 64,
                         dotHeight: 8,
                     },
-                    Layout: {
-                        headerBg: "#A8D4AD",
-                        footerBg: "#A8D4AD",
-                    },
                     Menu: {
-                        itemBg: "#A8D4AD",
-                        itemColor: "#546a57",
-                        horizontalItemSelectedColor: "#546a57",
+                        itemBg: "transparent",
+                        itemColor: "#355a3b",
+                        horizontalItemSelectedColor: "#355a3b",
                     }
                 },
                 token: {
                     fontFamily: "Lexend",
+                    colorPrimary: "#426d49",
+                    borderRadius: 12,
                 },
             }}
         >
-            <Layout style={{ minHeight: "100vh" }}>
-                <Header style={{ display: "flex", alignItems: "center", position: "sticky", top: 0, zIndex: 1000, width: "100%", height: "90px", boxShadow: "0 2px 8px rgba(0, 0, 0, 0.8)" }}>
-                    <Link href="/" style={{ display: "flex", alignItems: "center", marginRight: "auto" }}>
+            <Layout className="site-layout">
+                <Header className="site-header">
+                    <Link href="/" className="site-logo">
                         <Image
                             onClick={() => setCurrent("home")}
                             src="/logo.png"
@@ -84,14 +86,13 @@ const AntdLayout = ({
                         mode="horizontal"
                         selectedKeys={[current]}
                         items={items}
-                        style={{ flex: 1, minWidth: 0, justifyContent: "flex-end", fontSize: "24px", border: "none"}}
                         overflowedIndicator={<MenuOutlined style={{ fontSize: "24px", color: "#546a57" }} />}
                     />
                 </Header>
-                <Content>
+                <Content className="site-content">
                     {children}
                 </Content>
-                <Footer style={{ textAlign: "center", boxShadow: "0 2px 8px rgba(0, 0, 0, 0.8)" }}>
+                <Footer className="site-footer">
                     Copyright ©{new Date().getFullYear()} Long Creek Haven Care Home, LLC - All Rights Reserved.
                 </Footer>
             </Layout>
