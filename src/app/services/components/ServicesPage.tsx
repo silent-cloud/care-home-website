@@ -6,49 +6,53 @@ const { Title } = Typography;
 
 const ServicesPage = () => {
     return (
-        <div style={{ padding: '20px' }}>
-            <Row gutter={[16, 16]} style={{ marginTop: "20px", padding: "0 20px" }}>
-                <Col xl={12}>
+        <main className="page-container">
+            <Row gutter={[24, 24]}>
+                <Col xs={24} lg={12}>
                     <Row gutter={[16, 8]}>
-                        <Col xl={12}>
+                        <Col xs={12}>
                             <Image
                                 src="/assets/bedroom2_2.png"
-                                alt="Front view of the care home"
+                                alt="Bedroom in the care home"
                                 width="100%"
                                 preview={false}
+                                className="site-image"
                             />
                         </Col>
-                        <Col xl={12}>
+                        <Col xs={12}>
                             <Image
                                 src="/assets/bathroom2_2.png"
-                                alt="Front view of the care home"
+                                alt="Bathroom in the care home"
                                 width="100%"
                                 preview={false}
+                                className="site-image"
                             />
                         </Col>
-                        <Col xl={12}>
+                        <Col xs={12}>
                             <Image
                                 src="/assets/dining_area2.png"
-                                alt="Front view of the care home"
+                                alt="Dining area in the care home"
                                 width="100%"
                                 preview={false}
+                                className="site-image"
                             />
                         </Col>
-                        <Col xl={12}>
+                        <Col xs={12}>
                             <Image
                                 src="/assets/living_room4x3.png"
-                                alt="Front view of the care home"
+                                alt="Living room in the care home"
                                 width="100%"
                                 preview={false}
+                                className="site-image"
                             />
                         </Col>
                     </Row>
                 </Col>
-                <Col xl={12}>
-                    <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)" }}>
+                <Col xs={24} lg={12}>
+                    <Card>
                         <Space orientation="vertical" size='large' style={{ width: '100%' }}>
                             <Title level={1} style={{ textAlign: 'left' }}>Assist with Daily Living</Title>
-                            <ul className={"list-disc list-inside"}>
+                            <ul className={"list-disc list-inside site-list"}>
                                 <li>Assistance with bathing, dressing, grooming, and personal hygiene</li>
                                 <li>Medication management and reminders</li>
                                 <li>Meal preparation and dietary assistance</li>
@@ -59,7 +63,7 @@ const ServicesPage = () => {
                     </Card>
                 </Col>
             </Row>
-        </div>
+        </main>
     )
 }
 

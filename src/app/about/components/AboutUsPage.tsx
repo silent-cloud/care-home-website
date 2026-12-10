@@ -6,19 +6,19 @@ const { Title, Text } = Typography;
 
 const AboutUsPage = () => {
     return (
-        <div style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)", padding: '5%' }}>
+        <main className="page-container">
             <Space orientation="vertical" size='large' style={{ width: '100%' }}>
-                <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)" }}>
+                <Card>
                     <Space orientation="vertical" size='large' style={{ width: '100%' }}>
                         <Title level={1} style={{ textAlign: 'center' }}>Our Mission</Title>
-                        <Text style={{ fontSize: "24px", lineHeight: "1.5" }}>
+                        <Text className="page-copy">
                             At <b>Long Creek Haven Care Home</b>, our goal is to be one of the unique outstanding facilities of its kind in Northern California. 
                             Our primary purpose of our program is to provide the utmost level of individual care, safety, and comfort for our residents. We 
                             are driven to make our residents feel at home and protected in a safe environment, where their needs are met or exceeded. We promote 
                             an encourage home like spirit atmosphere where they can feel free to mingle and develop lasting friendships. We are committed in 
                             preserving the dignity of each invididual with respect in meeting their physical, emotional, and social needs.
                         </Text>
-                        <Text style={{ fontSize: "24px", lineHeight: "1.5" }}>
+                        <Text className="page-copy">
                             Our residents are encourages to maintain a lifestyle that supports their self-esteem and sense of well being. All staff work to encourage 
                             a resident&apos;s desire to participate and engage in activities, and to look forward to each new day. We seek to simulate physical and mental 
                             capabilities, working to reorganize the unique ways required for each resident to thrive in their environment. To this end, our care team 
@@ -27,19 +27,20 @@ const AboutUsPage = () => {
                         </Text>
                     </Space>
                 </Card>
-                <Row gutter={[32, 32]}>
-                    <Col xl={12}>
-                        <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)", height: '100%' }}>
+                <Row gutter={[24, 24]}>
+                    <Col xs={24} lg={12}>
+                        <Card style={{ height: '100%' }}>
                             <Space orientation="vertical" size='large' style={{ alignItems: 'center', width: '100%' }}>
                                 <Title level={1} style={{ textAlign: 'center'}}>Lita D. Salva, Administrator</Title>
                                 <Image
                                     src="/assets/lita_picture.jpg"
                                     alt="Picture of Lita, the owner of Long Creek Haven Care Home"
                                     preview={false}
-                                    style={{ maxWidth: '100%', borderRadius: '8px', boxShadow: '8px 16px 6px rgba(0, 0, 0, 0.5)' }}
+                                    className="site-image"
+                                    style={{ maxWidth: '100%' }}
                                 />
-                                <div style={{  padding: '2%' }}>
-                                    <Title level={4}>
+                                <div style={{ padding: '2%' }}>
+                                    <Text className="page-copy">
                                         Lita D. Salva is the Administrator of the Long Creek Haven Care Home. 
                                         She has over 20 years of experience in the healthcare field, with a focus on senior care. 
                                         She is dedicated to providing the highest quality of care and ensuring that each resident feels at home.
@@ -47,13 +48,13 @@ const AboutUsPage = () => {
 
                                         Lita is a licensed CNA in the state of California and has worked in various nursing homes.
                                         Her passion for helping others led her to open Long Creek Haven Care Home, where she can provide personalized care in a home-like environment.
-                                    </Title>
+                                    </Text>
                                 </div>
                             </Space>
                         </Card>
                     </Col>
-                    <Col xl={12}>
-                        <Card style={{ boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)", height: '100%' }}>
+                    <Col xs={24} lg={12}>
+                        <Card style={{ height: '100%' }}>
                             <Space orientation="vertical" size='large' style={{ alignItems: 'center', width: '100%' }}>
                                 <Title level={1} style={{ textAlign: 'center'}}>License</Title>
                                 <Image
@@ -65,7 +66,7 @@ const AboutUsPage = () => {
                     </Col>
                 </Row>
             </Space>
-        </div>
+        </main>
     )
 }
 export default AboutUsPage;
