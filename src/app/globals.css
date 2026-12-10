@@ -47,7 +47,7 @@ a {
   align-items: center;
   padding-inline: clamp(16px, 4vw, 56px);
   background: var(--sage);
-  box-shadow: 0 2px 14px rgba(30, 55, 35, 0.1);
+  box-shadow: 0 3px 8px rgba(30, 55, 35, 0.14);
 }
 
 .site-logo {
@@ -70,12 +70,13 @@ a {
   border: 0;
   background: transparent;
   color: var(--forest);
-  font-size: 17px;
+  font-size: clamp(18px, 1.65vw, 26px);
   font-weight: 500;
 }
 
 .site-header .ant-menu-item {
   border-radius: 10px;
+  font-size: inherit;
 }
 
 .site-header .ant-menu-item-selected {
@@ -160,6 +161,7 @@ h4.ant-typography {
   height: 100%;
   align-items: center;
   overflow: hidden;
+  padding: 12px;
   border: 1px solid #e8ece5;
   border-radius: 18px;
   background: #fff;
@@ -280,6 +282,10 @@ h4.ant-typography {
 
   .site-header .ant-menu {
     font-size: 15px;
+  }
+
+  .site-header .ant-menu-item {
+    font-size: inherit;
   }
 
   .page-container {

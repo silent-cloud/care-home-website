@@ -32,10 +32,12 @@ const items: MenuItem[] = [
 		key: "faq",
 	},
     */
+    /*
     {
         label: <Link href="/login">Login</Link>,
         key: "login",
     }
+    */
 ];
 
 const AntdLayout = ({
