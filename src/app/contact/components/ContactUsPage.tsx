@@ -1,6 +1,6 @@
 'use client';
-import React from 'react';
-import { Button, Card, Row, Col, Form, Image, Input, Space, Typography } from 'antd';
+import React, { useState } from 'react';
+import { Button, Card, Row, Col, Form, Image, Input, Space, Spin, Typography } from 'antd';
 
 const { Title, Text } = Typography;
 
@@ -12,20 +12,47 @@ type ContactFormValues = {
 };
 
 const ContactUsPage = () => {
-    /*
-    const handleSubmit = (values: ContactFormValues) => {
-        const subject = `Website message from ${values.name}`;
-        const body = [
-            `Name: ${values.name}`,
-            `Email: ${values.email}`,
-            `Phone: ${values.phone || 'Not provided'}`,
-            '',
-            values.message,
-        ].join('\n');
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
-        window.location.href = `mailto:longcreekhavencarehome@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const handleSubmit = async (values: ContactFormValues) => {
+        if (isSubmitting) {
+            return;
+        }
+
+        setIsSubmitting(true);
+
+        try {
+            const response = await fetch("https://formsubmit.co/ajax/longcreekhavencarehome@gmail.com", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                },
+                body: JSON.stringify({
+                    name: values.name,
+                    email: values.email,
+                    phone: values.phone,
+                    message: values.message,
+                }),
+            });
+
+            if (!response.ok) {
+                throw new Error(`Contact form request failed with status ${response.status}`);
+            }
+
+            const result: { success?: boolean | string } = await response.json();
+            if (result.success === true || result.success === "true") {
+                alert("Your message has been sent successfully!");
+            } else {
+                alert("There was an error sending your message. Please try again later.");
+            }
+        } catch (error) {
+            console.error("Error submitting contact form:", error);
+            alert("There was an error sending your message. Please try again later.");
+        } finally {
+            setIsSubmitting(false);
+        }
     };
-    */
 
     return (
         <main className="page-container">
@@ -56,53 +83,55 @@ const ContactUsPage = () => {
             <Card className="contact-form-card">
                 <div className="contact-form-heading">
                     <Title level={2}>Send us a message</Title>
-                    <Text>Your default email app will open with your message ready to send.</Text>
+                    <Text>Your message will be sent to our email address.</Text>
                 </div>
-                <Form target="_blank" layout="vertical" action="https://formsubmit.co/longcreekhavencarehome@gmail.com" method="POST">
-                    <Row gutter={[16, 0]}>
-                        <Col xs={24} md={12}>
-                            <Form.Item
-                                label="Your name"
-                                name="name"
-                                rules={[{ required: true, message: 'Please enter your name.' }]}
-                            >
-                                <Input autoComplete="name" maxLength={100} placeholder="Name" size="large" />
-                            </Form.Item>
-                        </Col>
-                        <Col xs={24} md={12}>
-                            <Form.Item
-                                label="Email address"
-                                name="email"
-                                rules={[
-                                    { required: true, message: 'Please enter your email address.' },
-                                    { type: 'email', message: 'Please enter a valid email address.' },
-                                ]}
-                            >
-                                <Input autoComplete="email" maxLength={254} placeholder="you@example.com" size="large" />
-                            </Form.Item>
-                        </Col>
-                        <Col xs={24}>
-                            <Form.Item label="Phone number (optional)" name="phone">
-                                <Input autoComplete="tel" maxLength={30} placeholder="Phone number" size="large" />
-                            </Form.Item>
-                        </Col>
-                        <Col xs={24}>
-                            <Form.Item
-                                label="Message"
-                                name="message"
-                                rules={[
-                                    { required: true, message: 'Please enter a message.' },
-                                    { max: 2000, message: 'Please keep your message under 2,000 characters.' },
-                                ]}
-                            >
-                                <Input.TextArea maxLength={2000} placeholder="What would you like to discuss?" rows={6} showCount />
-                            </Form.Item>
-                        </Col>
-                    </Row>
-                    <Button htmlType="submit" size="large" type="primary">
-                        Send
-                    </Button>
-                </Form>
+                <Spin spinning={isSubmitting} tip="Sending your message...">
+                    <Form layout="vertical" onFinish={handleSubmit}>
+                        <Row gutter={[16, 0]}>
+                            <Col xs={24} md={12}>
+                                <Form.Item
+                                    label="Your name"
+                                    name="name"
+                                    rules={[{ required: true, message: 'Please enter your name.' }]}
+                                >
+                                    <Input autoComplete="name" maxLength={100} placeholder="Name" size="large" />
+                                </Form.Item>
+                            </Col>
+                            <Col xs={24} md={12}>
+                                <Form.Item
+                                    label="Email address"
+                                    name="email"
+                                    rules={[
+                                        { required: true, message: 'Please enter your email address.' },
+                                        { type: 'email', message: 'Please enter a valid email address.' },
+                                    ]}
+                                >
+                                    <Input autoComplete="email" maxLength={254} placeholder="you@example.com" size="large" />
+                                </Form.Item>
+                            </Col>
+                            <Col xs={24}>
+                                <Form.Item label="Phone number (optional)" name="phone">
+                                    <Input autoComplete="tel" maxLength={30} placeholder="Phone number" size="large" />
+                                </Form.Item>
+                            </Col>
+                            <Col xs={24}>
+                                <Form.Item
+                                    label="Message"
+                                    name="message"
+                                    rules={[
+                                        { required: true, message: 'Please enter a message.' },
+                                        { max: 2000, message: 'Please keep your message under 2,000 characters.' },
+                                    ]}
+                                >
+                                    <Input.TextArea maxLength={2000} placeholder="What would you like to discuss?" rows={6} showCount />
+                                </Form.Item>
+                            </Col>
+                        </Row>
+                        <Button htmlType="submit" loading={isSubmitting} size="large" type="primary">
+                            {isSubmitting ? 'Sending...' : 'Send'}
+                        </Button>
+                    </Form>
+                </Spin>
             </Card>
         </main>
     )
