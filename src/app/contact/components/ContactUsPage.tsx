@@ -22,7 +22,7 @@ const ContactUsPage = () => {
         setIsSubmitting(true);
 
         try {
-            const response = await fetch("https://formsubmit.co/ajax/longcreekhavencarehome@gmail.com", {
+            const response = await fetch("https://formsubmit.co/ajax/0541026de461496d8c709d29c86fff2d", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
