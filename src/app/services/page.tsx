@@ -3,8 +3,11 @@ import { Metadata } from 'next';
 import ServicesPage from './components/ServicesPage';
 
 export const metadata: Metadata = {
-    title: 'Services',
-    description: 'Explore the services offered by Long Creek Haven Care Home',
+    title: 'Care Services',
+    description: 'Explore personalized daily living assistance, medication support, meal preparation, mobility help, and housekeeping at Long Creek Haven Care Home in Roseville, CA.',
+    alternates: {
+        canonical: '/services',
+    },
 }
 
 const Services = () => {

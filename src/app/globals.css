@@ -270,6 +270,104 @@ h4.ant-typography {
   background: #426d49;
 }
 
+.login-footer {
+  margin-top: 22px;
+  text-align: center;
+  color: #647267;
+}
+
+.login-footer a {
+  font-weight: 700;
+}
+
+.create-account-page {
+  display: flex;
+  min-height: calc(100vh - 160px);
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  background:
+    radial-gradient(circle at top left, rgba(196, 213, 195, 0.42), transparent 32rem),
+    #f5f8f5;
+}
+
+.create-account-card {
+  width: min(100%, 580px);
+  border: 1px solid #e5ebe5;
+  border-radius: 20px;
+  box-shadow: 0 12px 36px rgba(32, 57, 37, 0.11);
+}
+
+.create-account-card .ant-card-body {
+  padding: clamp(28px, 5vw, 44px);
+}
+
+.create-account-heading {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.create-account-heading h1 {
+  margin-bottom: 8px;
+  font-size: clamp(30px, 4vw, 40px);
+  line-height: 1.15;
+}
+
+.create-account-heading .ant-typography {
+  color: #647267;
+  font-size: 16px;
+}
+
+.create-account-name-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.create-account-form .ant-form-item {
+  margin-bottom: 18px;
+}
+
+.create-account-form .ant-form-item-label {
+  padding-bottom: 6px;
+}
+
+.create-account-form .ant-form-item-label > label {
+  color: #405346;
+  font-weight: 600;
+}
+
+.create-account-form .ant-input,
+.create-account-form .ant-input-affix-wrapper {
+  border-color: #d8e1d8;
+  background: #fcfdfc;
+}
+
+.create-account-terms {
+  margin: 4px 0 20px;
+}
+
+.create-account-terms .ant-form-item-control-input {
+  min-height: auto;
+}
+
+.create-account-submit {
+  height: 48px;
+  font-size: 16px;
+  font-weight: 600;
+  background: #426d49;
+}
+
+.create-account-footer {
+  margin-top: 22px;
+  text-align: center;
+  color: #647267;
+}
+
+.create-account-footer a {
+  font-weight: 700;
+}
+
 @media (max-width: 640px) {
   .site-layout .site-header {
     height: 72px;
@@ -295,6 +393,21 @@ h4.ant-typography {
 
   .login-page {
     min-height: calc(100vh - 142px);
+  }
+
+  .create-account-page {
+    min-height: calc(100vh - 142px);
+    align-items: flex-start;
+    padding: 24px 14px;
+  }
+
+  .create-account-card .ant-card-body {
+    padding: 24px 20px;
+  }
+
+  .create-account-name-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 }
 

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { Button, Card, Checkbox, Form, Input, Typography } from 'antd';
 
 const { Title, Text } = Typography;
@@ -41,6 +42,10 @@ const LoginPage = () => {
                         Sign in
                     </Button>
                 </Form>
+                <div className="login-footer">
+                    <Text>Don&apos;t have an account?</Text>{' '}
+                    <Link href="/create-account">Create account</Link>
+                </div>
             </Card>
         </main>
     );

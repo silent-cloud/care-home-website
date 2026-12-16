@@ -1,5 +1,17 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## SEO configuration
+
+Set the public production URL in the deployment environment:
+
+```env
+NEXT_PUBLIC_SITE_URL=https://www.example.com
+```
+
+Vercel deployments use `VERCEL_PROJECT_PRODUCTION_URL` as a fallback when
+`NEXT_PUBLIC_SITE_URL` is not set. Local development uses
+`http://localhost:3000`.
+
 ## Getting Started
 
 First, run the development server:

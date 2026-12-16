@@ -3,8 +3,11 @@ import type { Metadata } from "next";
 import ContactUsPage from './components/ContactUsPage';
 
 export const metadata: Metadata = {
-    title: 'Contact Us',
-    description: 'Get in touch with Long Creek Haven Care Home',
+    title: 'Contact & Schedule a Tour',
+    description: 'Contact Long Creek Haven Care Home in Roseville, CA by phone, email, or message to ask questions or schedule a visit.',
+    alternates: {
+        canonical: '/contact',
+    },
 }
 
 const ContactUs = () => {

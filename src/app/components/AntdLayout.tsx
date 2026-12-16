@@ -14,7 +14,7 @@ const items: MenuItem[] = [
         label: <Link href="/">Home</Link>,
         key: "home",
     },
-{
+    {
 		key: "services",
 		label: <Link href="/services">Services</Link>,
 	},
@@ -26,18 +26,6 @@ const items: MenuItem[] = [
 		label: <Link href="/contact">Contact Us</Link>,
 		key: "contactus",
 	},
-    /*
-	{
-		label: <Link href="/faq">FAQ</Link>,
-		key: "faq",
-	},
-    */
-    /*
-    {
-        label: <Link href="/login">Login</Link>,
-        key: "login",
-    }
-    */
 ];
 
 const AntdLayout = ({
@@ -95,7 +83,15 @@ const AntdLayout = ({
                     {children}
                 </Content>
                 <Footer className="site-footer">
-                    Copyright ©{new Date().getFullYear()} Long Creek Haven Care Home, LLC - All Rights Reserved.
+                    <div>
+                        <strong>Long Creek Haven Care Home, LLC</strong>
+                        {" · "}
+                        <a href="tel:+19167726224">916-772-6224</a>
+                        {" · "}
+                        <a href="mailto:longcreekhavencarehome@gmail.com">longcreekhavencarehome@gmail.com</a>
+                    </div>
+                    <div>1415 Long Creek Way, Roseville, CA 95747</div>
+                    <div>Copyright ©{new Date().getFullYear()} Long Creek Haven Care Home, LLC - All Rights Reserved.</div>
                 </Footer>
             </Layout>
         </ConfigProvider>
