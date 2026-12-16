@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
-export function proxy(request: NextRequest) {
+export function proxy() {
     if (process.env.NODE_ENV === "production") {
         return new NextResponse("Not Found", {
             status: 404,
