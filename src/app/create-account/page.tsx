@@ -5,6 +5,10 @@ import CreateAccountPage from './components/CreateAccountPage';
 export const metadata: Metadata = {
     title: 'Create Account',
     description: 'Create a Long Creek Haven Care Home account',
+    robots: {
+        index: false,
+        follow: false,
+    },
 }
 
 const CreateAccount = () => {

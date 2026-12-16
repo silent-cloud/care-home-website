@@ -5,9 +5,13 @@ import LoginPage from './components/LoginPage';
 export const metadata: Metadata = {
     title: 'Login',
     description: 'Sign in to your Long Creek Haven Care Home account',
+    robots: {
+        index: false,
+        follow: false,
+    },
 }
 
-const Services = () => {
+const Login = () => {
     return <LoginPage />
 }
-export default Services;
+export default Login;
