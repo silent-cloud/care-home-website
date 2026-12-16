@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Roboto, Lexend } from "next/font/google";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
-// @ts-ignore Next.js handles CSS imports at build time.
 import "./globals.css";
 import React from "react";
 import AntdLayout from "@/app/components/AntdLayout";
