@@ -1,17 +1,82 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Alert, Button, Card, Form, Input, Typography } from 'antd';
+import { notFound } from 'next/navigation';
+import { Alert, Button, Card, Form, Input, Spin, Typography } from 'antd';
 import { LockOutlined } from '@ant-design/icons';
+import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 
 const { Title, Text } = Typography;
 
 const ResetPasswordPage = () => {
+    const [isCheckingRecovery, setIsCheckingRecovery] = useState(true);
+    const [hasRecoverySession, setHasRecoverySession] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [passwordUpdated, setPasswordUpdated] = useState(false);
+
+    useEffect(() => {
+        let isMounted = true;
+        let recoveryAuthorized = false;
+        let accessCheckTimeout: ReturnType<typeof setTimeout> | undefined;
+        let supabase: ReturnType<typeof createSupabaseBrowserClient>;
+
+        try {
+            supabase = createSupabaseBrowserClient();
+        } catch (error) {
+            console.error('Unable to initialize Supabase authentication:', error);
+            setIsCheckingRecovery(false);
+            return () => {
+                isMounted = false;
+            };
+        }
+
+        const { data: { subscription } } = supabase.auth.onAuthStateChange((
+            event: AuthChangeEvent,
+            session: Session | null,
+        ) => {
+            if (event === 'PASSWORD_RECOVERY' && session) {
+                recoveryAuthorized = true;
+                setHasRecoverySession(true);
+                setIsCheckingRecovery(false);
+            }
+        });
+
+        void supabase.auth.initialize().then(({ error }: { error: Error | null }) => {
+            if (!isMounted) {
+                return;
+            }
+
+            if (error) {
+                console.error('Unable to verify the Supabase recovery link:', error);
+                setIsCheckingRecovery(false);
+                return;
+            }
+
+            if (!recoveryAuthorized) {
+                accessCheckTimeout = setTimeout(() => {
+                    if (isMounted && !recoveryAuthorized) {
+                        setIsCheckingRecovery(false);
+                    }
+                }, 0);
+            }
+        }).catch((error: unknown) => {
+            if (isMounted) {
+                console.error('Unable to verify the Supabase recovery link:', error);
+                setIsCheckingRecovery(false);
+            }
+        });
+
+        return () => {
+            isMounted = false;
+            subscription.unsubscribe();
+            if (accessCheckTimeout) {
+                clearTimeout(accessCheckTimeout);
+            }
+        };
+    }, []);
 
     const handleSubmit = async (values: { password: string }) => {
         setIsSubmitting(true);
@@ -36,21 +101,37 @@ const ResetPasswordPage = () => {
         }
     };
 
+    if (!isCheckingRecovery && !hasRecoverySession) {
+        notFound();
+    }
+
     return (
         <main className="reset-password-page">
             <Card className="reset-password-card" variant="borderless">
                 <div className="reset-password-heading">
                     <span className="login-heading-mark" aria-hidden="true" />
-                    <Title level={1}>{passwordUpdated ? 'Password updated' : 'Choose a new password'}</Title>
+                    <Title level={1}>
+                        {passwordUpdated
+                            ? 'Password updated'
+                            : isCheckingRecovery
+                                ? 'Verifying reset link'
+                                : 'Choose a new password'}
+                    </Title>
                     <Text>
                         {passwordUpdated
                             ? 'Your password has been changed. You can now sign in with your new password.'
-                            : 'Enter a new password for your account.'}
+                            : isCheckingRecovery
+                                ? 'Please wait while we verify your reset link.'
+                                : 'Enter a new password for your account.'}
                     </Text>
                 </div>
-                {passwordUpdated ? (
+                {isCheckingRecovery ? (
+                    <div className="reset-password-loading">
+                        <Spin size="large" />
+                    </div>
+                ) : passwordUpdated ? (
                     <Alert
-                        message="Password reset complete"
+                        title="Password reset complete"
                         description={<Link href="/login">Continue to sign in</Link>}
                         type="success"
                         showIcon
@@ -120,7 +201,7 @@ const ResetPasswordPage = () => {
                         </Button>
                     </Form>
                 )}
-                {!passwordUpdated && (
+                {hasRecoverySession && !passwordUpdated && (
                     <div className="reset-password-footer">
                         <Link href="/login">Back to sign in</Link>
                     </div>

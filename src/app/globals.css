@@ -454,6 +454,12 @@ h4.ant-typography {
   margin-bottom: 20px;
 }
 
+.reset-password-loading {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+
 .reset-password-submit {
   height: 48px;
   font-size: 16px;
