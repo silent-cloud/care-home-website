@@ -1,14 +1,45 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { Button, Card, Checkbox, Form, Input, Typography } from 'antd';
+import { Alert, Button, Card, Checkbox, Form, Input, Typography } from 'antd';
 import { LockOutlined, MailOutlined } from '@ant-design/icons';
+import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 
 const { Title, Text } = Typography;
 
 const LoginPage = () => {
+    const router = useRouter();
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+    const handleSubmit = async (values: { email: string; password: string }) => {
+        setIsSubmitting(true);
+        setErrorMessage(null);
+
+        try {
+            const { error } = await createSupabaseBrowserClient().auth.signInWithPassword({
+                email: values.email,
+                password: values.password,
+            });
+
+            if (error) {
+                throw error;
+            }
+
+            router.replace('/');
+            router.refresh();
+        } catch (error) {
+            setErrorMessage(
+                error instanceof Error ? error.message : 'Unable to sign in. Please try again.',
+            );
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
     return (
         <main className="login-page">
             <Card className="login-card" variant="borderless">
@@ -38,7 +69,20 @@ const LoginPage = () => {
                             <Title level={1}>Welcome back</Title>
                             <Text>Sign in to continue to your account</Text>
                         </div>
-                        <Form layout="vertical" requiredMark={false} className="login-form">
+                        <Form
+                            layout="vertical"
+                            requiredMark={false}
+                            className="login-form"
+                            onFinish={handleSubmit}
+                        >
+                            {errorMessage && (
+                                <Alert
+                                    className="login-error"
+                                    title={errorMessage}
+                                    type="error"
+                                    showIcon
+                                />
+                            )}
                             <Form.Item
                                 label="Email address"
                                 name="email"
@@ -72,7 +116,14 @@ const LoginPage = () => {
                                     Forgot password?
                                 </a>
                             </div>
-                            <Button className="login-submit" htmlType="submit" size="large" type="primary" block>
+                            <Button
+                                className="login-submit"
+                                htmlType="submit"
+                                size="large"
+                                type="primary"
+                                block
+                                loading={isSubmitting}
+                            >
                                 Sign in
                             </Button>
                         </Form>
