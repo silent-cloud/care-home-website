@@ -26,6 +26,12 @@ const items: MenuItem[] = [
 		label: <Link href="/contact">Contact Us</Link>,
 		key: "contactus",
 	},
+	...(process.env.NODE_ENV === "production"
+		? []
+		: [{
+			label: <Link href="/login">Login</Link>,
+			key: "login",
+		}]),
 ];
 
 const AntdLayout = ({

@@ -4,13 +4,6 @@ import { Button, Card, Row, Col, Form, Image, Input, Space, Spin, Typography } f
 
 const { Title, Text } = Typography;
 
-type ContactFormValues = {
-    name: string;
-    email: string;
-    phone?: string;
-    message: string;
-};
-
 const ContactUsPage = () => {
     const [isSubmitting, setIsSubmitting] = useState(false);
 

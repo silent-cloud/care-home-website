@@ -14,6 +14,15 @@ Vercel deployments use `VERCEL_PROJECT_PRODUCTION_URL` as a fallback when
 
 ## Getting Started
 
+Configure Supabase Auth by adding the project URL and publishable key to `.env.local`:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
+```
+
+Enable the Email provider in the Supabase project's Authentication settings to allow password sign-in and password recovery. Add your site's `/reset-password` URL to the Supabase project's Authentication redirect URL allow list.
+
 First, run the development server:
 
 ```bash
