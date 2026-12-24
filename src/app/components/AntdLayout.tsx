@@ -26,6 +26,10 @@ const items: MenuItem[] = [
 		label: <Link href="/contact">Contact Us</Link>,
 		key: "contactus",
 	},
+	{
+		label: <Link href="/login">Login</Link>,
+		key: "login",
+	},
 ];
 
 const AntdLayout = ({
