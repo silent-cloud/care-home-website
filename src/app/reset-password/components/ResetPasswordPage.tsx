@@ -21,38 +21,29 @@ const ResetPasswordPage = () => {
         let isMounted = true;
         let recoveryAuthorized = false;
         let accessCheckTimeout: ReturnType<typeof setTimeout> | undefined;
-        let supabase: ReturnType<typeof createSupabaseBrowserClient>;
+        let unsubscribe = () => {};
 
-        try {
-            supabase = createSupabaseBrowserClient();
-        } catch (error) {
-            console.error('Unable to initialize Supabase authentication:', error);
-            setIsCheckingRecovery(false);
-            return () => {
-                isMounted = false;
-            };
-        }
+        const initializeRecovery = async () => {
+            const supabase = createSupabaseBrowserClient();
+            const { data: { subscription } } = supabase.auth.onAuthStateChange((
+                event: AuthChangeEvent,
+                session: Session | null,
+            ) => {
+                if (event === 'PASSWORD_RECOVERY' && session) {
+                    recoveryAuthorized = true;
+                    setHasRecoverySession(true);
+                    setIsCheckingRecovery(false);
+                }
+            });
+            unsubscribe = () => subscription.unsubscribe();
 
-        const { data: { subscription } } = supabase.auth.onAuthStateChange((
-            event: AuthChangeEvent,
-            session: Session | null,
-        ) => {
-            if (event === 'PASSWORD_RECOVERY' && session) {
-                recoveryAuthorized = true;
-                setHasRecoverySession(true);
-                setIsCheckingRecovery(false);
-            }
-        });
-
-        void supabase.auth.initialize().then(({ error }: { error: Error | null }) => {
+            const { error } = await supabase.auth.initialize();
             if (!isMounted) {
                 return;
             }
 
             if (error) {
-                console.error('Unable to verify the Supabase recovery link:', error);
-                setIsCheckingRecovery(false);
-                return;
+                throw error;
             }
 
             if (!recoveryAuthorized) {
@@ -62,7 +53,9 @@ const ResetPasswordPage = () => {
                     }
                 }, 0);
             }
-        }).catch((error: unknown) => {
+        };
+
+        void initializeRecovery().catch((error: unknown) => {
             if (isMounted) {
                 console.error('Unable to verify the Supabase recovery link:', error);
                 setIsCheckingRecovery(false);
@@ -71,7 +64,7 @@ const ResetPasswordPage = () => {
 
         return () => {
             isMounted = false;
-            subscription.unsubscribe();
+            unsubscribe();
             if (accessCheckTimeout) {
                 clearTimeout(accessCheckTimeout);
             }

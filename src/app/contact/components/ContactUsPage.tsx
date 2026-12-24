@@ -4,6 +4,13 @@ import { Button, Card, Row, Col, Form, Image, Input, Space, Spin, Typography } f
 
 const { Title, Text } = Typography;
 
+type ContactFormValues = {
+    name: string;
+    email: string;
+    phone?: string;
+    message: string;
+};
+
 const ContactUsPage = () => {
     const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -79,7 +86,7 @@ const ContactUsPage = () => {
                     <Text>Your message will be sent to our email address.</Text>
                 </div>
                 <Spin spinning={isSubmitting} tip="Sending your message...">
-                    <Form layout="vertical" onFinish={handleSubmit}>
+                    <Form<ContactFormValues> layout="vertical" onFinish={handleSubmit}>
                         <Row gutter={[16, 0]}>
                             <Col xs={24} md={12}>
                                 <Form.Item
