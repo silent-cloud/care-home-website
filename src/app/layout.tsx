@@ -4,7 +4,6 @@ import { AntdRegistry } from "@ant-design/nextjs-registry";
 import "./globals.css";
 import React from "react";
 import AntdLayout from "@/app/components/AntdLayout";
-import { Analytics } from "@vercel/analytics/next"
 import { getSiteUrl } from "@/lib/site";
 
 /*
@@ -146,7 +145,6 @@ export default function RootLayout({
 				<AntdRegistry>
                     <AntdLayout>
                         {children}
-                        <Analytics />
                     </AntdLayout>
                 </AntdRegistry>
 			</body>

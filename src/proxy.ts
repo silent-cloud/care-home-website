@@ -15,5 +15,5 @@ export function proxy() {
 }
 
 export const config = {
-    matcher: ["/login", "/forgot-password", "/create-account", "/faq"],
+    matcher: ["/create-account", "/faq"],
 };
