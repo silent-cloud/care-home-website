@@ -1,9 +1,11 @@
 "use client";
 import React, { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { MenuProps } from "antd";
 import { Layout, Menu, ConfigProvider, Image } from "antd";
 import { MenuOutlined } from "@ant-design/icons";
+import { Analytics } from "@vercel/analytics/next";
 
 type MenuItem = Required<MenuProps>['items'][number];
 
@@ -26,12 +28,10 @@ const items: MenuItem[] = [
 		label: <Link href="/contact">Contact Us</Link>,
 		key: "contactus",
 	},
-	...(process.env.NODE_ENV === "production"
-		? []
-		: [{
-			label: <Link href="/login">Login</Link>,
-			key: "login",
-		}]),
+    {
+        label: <Link href="/login">Login</Link>,
+        key: "login",
+    },
 ];
 
 const AntdLayout = ({
@@ -40,6 +40,9 @@ const AntdLayout = ({
     children: React.ReactNode;
 }>) => {
     const [current, setCurrent] = useState("home");
+    const pathname = usePathname();
+    const isToolkit = pathname.startsWith("/toolkit");
+    const hasAnalytics = !isToolkit && pathname !== "/reset-password";
 
     const onClick: MenuProps['onClick'] = (e: { key: React.SetStateAction<string>; }) => {
         setCurrent(e.key);
@@ -68,7 +71,7 @@ const AntdLayout = ({
             }}
         >
             <Layout className="site-layout">
-                <Header className="site-header">
+                {!isToolkit && <Header className="site-header">
                     <Link href="/" className="site-logo">
                         <Image
                             onClick={() => setCurrent("home")}
@@ -84,11 +87,11 @@ const AntdLayout = ({
                         items={items}
                         overflowedIndicator={<MenuOutlined style={{ fontSize: "24px", color: "#546a57" }} />}
                     />
-                </Header>
+                </Header>}
                 <Content className="site-content">
                     {children}
                 </Content>
-                <Footer className="site-footer">
+                {!isToolkit && <Footer className="site-footer">
                     <div>
                         <strong>Long Creek Haven Care Home, LLC</strong>
                         {" · "}
@@ -98,7 +101,8 @@ const AntdLayout = ({
                     </div>
                     <div>1415 Long Creek Way, Roseville, CA 95747</div>
                     <div>Copyright ©{new Date().getFullYear()} Long Creek Haven Care Home, LLC - All Rights Reserved.</div>
-                </Footer>
+                </Footer>}
+                {hasAnalytics && <Analytics />}
             </Layout>
         </ConfigProvider>
 	);

@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Alert, Button, Card, Checkbox, Form, Input, Typography } from 'antd';
 import { LockOutlined, MailOutlined } from '@ant-design/icons';
@@ -11,7 +10,6 @@ import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 const { Title, Text } = Typography;
 
 const LoginPage = () => {
-    const router = useRouter();
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -29,8 +27,7 @@ const LoginPage = () => {
                 throw error;
             }
 
-            router.replace('/');
-            router.refresh();
+            window.location.replace('/toolkit');
         } catch (error) {
             setErrorMessage(
                 error instanceof Error ? error.message : 'Unable to sign in. Please try again.',
@@ -52,16 +49,6 @@ const LoginPage = () => {
                             sizes="(max-width: 760px) 0vw, 44vw"
                             priority
                         />
-                        <div className="login-image-overlay">
-                            <Image
-                                src="/logo.png"
-                                alt="Long Creek Haven Care Home"
-                                width={180}
-                                height={70}
-                                className="login-brand-logo"
-                            />
-                            <p>Comfort, care, and connection.</p>
-                        </div>
                     </div>
                     <div className="login-form-panel">
                         <div className="login-heading">
@@ -112,9 +99,7 @@ const LoginPage = () => {
                             </Form.Item>
                             <div className="login-options">
                                 <Checkbox>Remember me</Checkbox>
-                                <a href="mailto:longcreekhavencarehome@gmail.com?subject=Password%20reset">
-                                    Forgot password?
-                                </a>
+                                <Link href="/forgot-password">Forgot password?</Link>
                             </div>
                             <Button
                                 className="login-submit"
@@ -127,10 +112,12 @@ const LoginPage = () => {
                                 Sign in
                             </Button>
                         </Form>
-                        <div className="login-footer">
-                            <Text>Don&apos;t have an account?</Text>{' '}
-                            <Link href="/create-account">Create account</Link>
-                        </div>
+                        {process.env.NODE_ENV !== 'production' && (
+                            <div className="login-footer">
+                                <Text>Don&apos;t have an account?</Text>{' '}
+                                <Link href="/create-account">Create account</Link>
+                            </div>
+                        )}
                     </div>
                 </div>
             </Card>
