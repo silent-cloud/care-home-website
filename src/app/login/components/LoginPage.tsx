@@ -112,12 +112,6 @@ const LoginPage = () => {
                                 Sign in
                             </Button>
                         </Form>
-                        {process.env.NODE_ENV !== 'production' && (
-                            <div className="login-footer">
-                                <Text>Don&apos;t have an account?</Text>{' '}
-                                <Link href="/create-account">Create account</Link>
-                            </div>
-                        )}
                     </div>
                 </div>
             </Card>
