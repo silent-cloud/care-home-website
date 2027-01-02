@@ -27,6 +27,8 @@ In a browser, the forgot-password page requests a recovery link with `redirectTo
 
 The toolkit is available at `/toolkit` to signed-in active employees. Administrators can manage employees and resident records; staff can view resident records. Access to data is enforced by the toolkit's Supabase row-level security policies and `manage-employees` Edge Function, which must already be deployed to the shared Supabase project. Verify those policies and active employee accounts before enabling production access.
 
+On the MAR Scheduled tab, select a resident, month, and year, then use **Print MAR** to download a PDF for printing. It includes all of that resident's scheduled medications for the selected month, even when the medication search is active. The PDF is generated on the device and contains sensitive health information. Scheduled MAR entries are stored in that browser's local storage and are not shared across devices; the primary doctor field is not saved.
+
 The toolkit's existing employee migration backfilled Auth users as active employees. Review the live employee list and permissions, especially if the shared project also contains non-staff accounts. This migration does not apply or deploy database changes.
 
 Employees must request their own password-reset links from `/forgot-password`, using the browser or desktop app in which they will complete the reset. The create-account page remains blocked in production.

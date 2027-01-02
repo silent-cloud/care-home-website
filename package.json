@@ -23,6 +23,7 @@
     "@vercel/analytics": "^1.5.0",
     "antd": "6",
     "next": "16.0.10",
+    "pdfmake": "^0.2.20",
     "react": "19.2.3",
     "react-dom": "19.2.3"
   },
@@ -35,6 +36,7 @@
     "@tailwindcss/postcss": "^4",
     "@types/electron-squirrel-startup": "^1.0.2",
     "@types/node": "^20",
+    "@types/pdfmake": "^0.2.11",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "baseline-browser-mapping": "^2.11.46",

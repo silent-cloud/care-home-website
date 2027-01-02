@@ -834,6 +834,347 @@
     gap: 12px;
 }
 
+.toolkit-root .mar-page {
+    min-width: 0;
+}
+
+.toolkit-root .mar-load-error {
+    margin-bottom: 14px;
+}
+
+.toolkit-root .mar-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(34, 54, 37, 0.055);
+}
+
+.toolkit-root .mar-card > .ant-card-body {
+    padding: 18px;
+}
+
+.toolkit-root .mar-header-fields {
+    display: grid;
+    max-width: 420px;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.toolkit-root .mar-tab-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 640px;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.toolkit-root .mar-tab-fields-scheduled {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.toolkit-root .mar-header-fields label,
+.toolkit-root .mar-tab-fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.toolkit-root .mar-header-fields label > span,
+.toolkit-root .mar-tab-fields label > span {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.toolkit-root .mar-header-fields .ant-select,
+.toolkit-root .mar-tab-fields .ant-select,
+.toolkit-root .mar-tab-fields .ant-picker,
+.toolkit-root .mar-tab-fields .ant-input {
+    height: 40px;
+}
+
+.toolkit-root .mar-tab-fields .ant-picker {
+    width: 100%;
+}
+
+.toolkit-root .mar-toolbar,
+.toolkit-root .mar-prn-toolbar {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.toolkit-root .mar-toolbar > div:first-child strong,
+.toolkit-root .mar-toolbar > div:first-child span,
+.toolkit-root .mar-prn-toolbar strong,
+.toolkit-root .mar-prn-toolbar span {
+    display: block;
+}
+
+.toolkit-root .mar-toolbar > div:first-child strong,
+.toolkit-root .mar-prn-toolbar strong {
+    color: var(--foreground);
+    font-size: 14px;
+}
+
+.toolkit-root .mar-toolbar > div:first-child span,
+.toolkit-root .mar-prn-toolbar span {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.toolkit-root .mar-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.toolkit-root .mar-grid-scroll,
+.toolkit-root .mar-prn-scroll {
+    overflow-x: auto;
+    border: 1px solid #e8ede5;
+    border-radius: 10px;
+}
+
+.toolkit-root .mar-grid {
+    --mar-columns: minmax(140px, 210px) repeat(31, minmax(20px, 1fr));
+    min-width: 760px;
+    display: grid;
+    grid-template-columns: var(--mar-columns);
+}
+
+.toolkit-root .mar-medication-header,
+.toolkit-root .mar-day-header {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #edf0eb;
+    border-bottom: 1px solid #edf0eb;
+    background: #f7f9f5;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.toolkit-root .mar-medication-header {
+    justify-content: flex-start;
+    padding: 0 12px;
+    text-transform: uppercase;
+}
+
+.toolkit-root .mar-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: var(--mar-columns);
+    min-height: 78px;
+}
+
+.toolkit-root .mar-medication {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px 34px 8px 12px;
+    border-right: 1px solid #edf0eb;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.toolkit-root .mar-medication strong,
+.toolkit-root .mar-medication span,
+.toolkit-root .mar-medication small {
+    display: block;
+}
+
+.toolkit-root .mar-medication strong {
+    font-size: 11px;
+}
+
+.toolkit-root .mar-medication span {
+    margin-top: 2px;
+    color: var(--forest);
+    font-size: 9px;
+}
+
+.toolkit-root .mar-medication small {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 8px;
+    line-height: 1.25;
+}
+
+.toolkit-root .mar-medication .ant-btn {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+}
+
+.toolkit-root .mar-cell {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 2px 0;
+    border: 0;
+    border-right: 1px solid #edf0eb;
+    border-bottom: 1px solid #edf0eb;
+    background: #fff;
+    color: #bcc5bd;
+    cursor: pointer;
+}
+
+.toolkit-root .mar-cell:hover {
+    background: #f7faf5;
+}
+
+.toolkit-root .mar-cell.has-entry {
+    background: #edf3ea;
+    color: var(--forest);
+}
+
+.toolkit-root .mar-cell strong {
+    font-size: 8px;
+    overflow-wrap: anywhere;
+}
+
+.toolkit-root .mar-cell span {
+    font-size: 7px;
+    overflow-wrap: anywhere;
+}
+
+.toolkit-root .mar-empty {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 36px 20px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.toolkit-root .mar-code-legend {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(140px, 1fr));
+    gap: 6px 14px;
+    padding: 14px 4px 4px;
+}
+
+.toolkit-root .mar-code-legend span {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.toolkit-root .mar-code-legend strong {
+    color: var(--foreground);
+}
+
+.toolkit-root .mar-prn {
+    padding-top: 4px;
+}
+
+.toolkit-root .mar-prn-table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.toolkit-root .mar-prn-table th,
+.toolkit-root .mar-prn-table td {
+    width: 76px;
+    min-width: 76px;
+    padding: 6px;
+    border-right: 1px solid #edf0eb;
+    border-bottom: 1px solid #edf0eb;
+    text-align: left;
+    vertical-align: top;
+}
+
+.toolkit-root .mar-prn-table thead th {
+    background: #f7f9f5;
+    color: var(--muted);
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.toolkit-root .mar-prn-table tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #f7f9f5;
+    overflow-wrap: anywhere;
+}
+
+.toolkit-root .mar-prn-table th:first-child {
+    width: 180px;
+    min-width: 180px;
+}
+
+.toolkit-root .mar-prn-table td,
+.toolkit-root .mar-prn-table tbody th {
+    color: var(--foreground);
+    font-size: 10px;
+}
+
+.toolkit-root .mar-prn-entry {
+    padding: 6px;
+    border-radius: 6px;
+    background: #edf3ea;
+    overflow-wrap: anywhere;
+    font-weight: normal;
+}
+
+.toolkit-root .mar-prn-entry + .mar-prn-entry {
+    margin-top: 6px;
+}
+
+.toolkit-root .mar-prn-add {
+    width: 100%;
+    min-height: 32px;
+    margin-top: 4px;
+    border: 1px dashed #cad7c7;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--forest);
+    cursor: pointer;
+}
+
+.toolkit-root .mar-prn-add:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+.toolkit-root .mar-prn-note-button.ant-btn {
+    height: auto;
+    padding: 2px 0;
+    font-size: 10px;
+}
+
+.toolkit-root .mar-prn-notes {
+    margin-top: 16px;
+    color: var(--foreground);
+}
+
+.toolkit-root .mar-prn-notes h4 {
+    margin-bottom: 4px;
+}
+
+.toolkit-root .mar-prn-note {
+    margin-top: 8px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
 @media (max-width: 700px) {
     .toolkit-root .schedule-toolbar {
         grid-template-columns: 1fr auto;
@@ -909,7 +1250,7 @@
 
     .toolkit-root .main-menu {
         display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns: repeat(7, minmax(0, 1fr));
     }
 
     .toolkit-root .main-menu::before,
@@ -985,5 +1326,28 @@
     .toolkit-root .employee-directory-row {
         grid-template-columns: 42px minmax(0, 1fr) 36px;
     }
+
+    .toolkit-root .mar-card > .ant-card-body {
+        padding: 12px;
+    }
+
+    .toolkit-root .mar-tab-fields,
+    .toolkit-root .mar-tab-fields-scheduled {
+        grid-template-columns: 1fr;
+    }
+
+    .toolkit-root .mar-toolbar,
+    .toolkit-root .mar-prn-toolbar {
+        align-items: flex-start;
+    }
+
+    .toolkit-root .mar-prn-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .toolkit-root .mar-code-legend {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+    }
+
 }
 

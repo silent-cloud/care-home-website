@@ -4,6 +4,7 @@ import {
     CalendarOutlined,
     CommentOutlined,
     FileTextOutlined,
+    MedicineBoxOutlined,
     LogoutOutlined,
     MenuFoldOutlined,
     MenuUnfoldOutlined,
@@ -23,6 +24,7 @@ const navItems = [
     { key: 'residents', label: 'Residents', icon: <TeamOutlined /> },
     { key: 'employees', label: 'Employees', icon: <UserOutlined /> },
     { key: 'schedule', label: 'Schedule', icon: <CalendarOutlined /> },
+    { key: 'mar', label: 'MAR', icon: <MedicineBoxOutlined /> },
     { key: 'care-plans', label: 'Care Plans', icon: <FileTextOutlined /> },
     { key: 'messages', label: 'Messages', icon: <CommentOutlined /> },
 ];
@@ -57,6 +59,8 @@ function AppSidebar({ activeKey, onSelect }: AppSidebarProps) {
             navigate('/employees');
         } else if (key === 'schedule') {
             navigate('/schedule');
+        } else if (key === 'mar') {
+            navigate('/mar');
         } else {
             onSelect(key);
         }
