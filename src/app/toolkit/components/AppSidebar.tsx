@@ -55,6 +55,8 @@ function AppSidebar({ activeKey, onSelect }: AppSidebarProps) {
             navigate('/residents');
         } else if (key === 'employees') {
             navigate('/employees');
+        } else if (key === 'schedule') {
+            navigate('/schedule');
         } else {
             onSelect(key);
         }

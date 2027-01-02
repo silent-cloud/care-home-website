@@ -328,13 +328,21 @@ function DashboardPage() {
                                         <Title level={4}>
                                             Today’s Schedule
                                         </Title>
-                                        <Text>Schedule data unavailable</Text>
+                                        <Text>Weekly staffing overview</Text>
                                     </div>
+                                }
+                                extra={
+                                    <Button
+                                        type="link"
+                                        onClick={() => navigate('/schedule')}
+                                    >
+                                        View schedule <RightOutlined />
+                                    </Button>
                                 }
                                 variant="borderless"
                             >
                                 <div className="empty-state">
-                                    Schedule information is not available.
+                                    Open the schedule to review employee shifts.
                                 </div>
                             </Card>
 

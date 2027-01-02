@@ -592,6 +592,270 @@
     font-size: 9px;
 }
 
+.toolkit-root .schedule-page {
+    min-width: 0;
+}
+
+.toolkit-root .schedule-load-error {
+    margin-bottom: 14px;
+}
+
+.toolkit-root .schedule-board-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(34, 54, 37, 0.055);
+}
+
+.toolkit-root .schedule-board-card > .ant-card-body {
+    padding: 0;
+}
+
+.toolkit-root .schedule-toolbar {
+    min-height: 72px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.toolkit-root .schedule-week-navigation {
+    display: flex;
+    gap: 6px;
+}
+
+.toolkit-root .schedule-week-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--forest);
+}
+
+.toolkit-root .schedule-week-label strong {
+    font-size: 14px;
+}
+
+.toolkit-root .schedule-board-scroll {
+    overflow-x: auto;
+}
+
+.toolkit-root .schedule-board {
+    min-width: 980px;
+    display: grid;
+    grid-template-columns: 180px repeat(7, minmax(114px, 1fr));
+}
+
+.toolkit-root .schedule-corner,
+.toolkit-root .schedule-day-header {
+    min-height: 68px;
+    border-bottom: 1px solid #edf0eb;
+    border-right: 1px solid #edf0eb;
+}
+
+.toolkit-root .schedule-corner {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.toolkit-root .schedule-day-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border-top: 0;
+    border-left: 0;
+    background: #fff;
+    color: var(--foreground);
+    cursor: pointer;
+}
+
+.toolkit-root .schedule-day-header:disabled {
+    cursor: default;
+}
+
+.toolkit-root .schedule-day-header span {
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.toolkit-root .schedule-day-header strong {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 13px;
+}
+
+.toolkit-root .schedule-day-header.is-today strong {
+    background: var(--forest);
+    color: #fff;
+}
+
+.toolkit-root .schedule-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 180px repeat(7, minmax(114px, 1fr));
+    min-height: 92px;
+}
+
+.toolkit-root .schedule-employee {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    align-items: center;
+    gap: 9px;
+    padding: 12px;
+    border-right: 1px solid #edf0eb;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.toolkit-root .schedule-employee .ant-avatar {
+    background: #dce8da;
+    color: var(--forest);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.toolkit-root .schedule-employee strong,
+.toolkit-root .schedule-employee span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.toolkit-root .schedule-employee strong {
+    font-size: 11px;
+}
+
+.toolkit-root .schedule-employee span {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.toolkit-root .schedule-cell {
+    position: relative;
+    min-height: 92px;
+    padding: 7px;
+    border-right: 1px solid #edf0eb;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.toolkit-root .schedule-cell.is-today {
+    background: rgba(53, 90, 59, 0.025);
+}
+
+.toolkit-root .schedule-shift {
+    min-height: 58px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 7px 26px 7px 8px;
+    border-left: 3px solid #738b72;
+    border-radius: 7px;
+    background: #edf3ea;
+}
+
+.toolkit-root .schedule-shift strong {
+    color: var(--forest);
+    font-size: 10px;
+}
+
+.toolkit-root .schedule-shift span {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.toolkit-root .schedule-shift-actions {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    display: flex;
+    flex-direction: column;
+}
+
+.toolkit-root .schedule-shift-actions .ant-btn {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    color: var(--muted);
+}
+
+.toolkit-root .schedule-add-cell {
+    width: 100%;
+    height: 100%;
+    min-height: 58px;
+    display: grid;
+    place-items: center;
+    border: 1px dashed transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: transparent;
+}
+
+.toolkit-root .schedule-cell:hover .schedule-add-cell {
+    border-color: #ccd8c9;
+    color: #7d907f;
+}
+
+.toolkit-root .schedule-empty {
+    grid-column: 1 / -1;
+    padding: 36px 20px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.toolkit-root .schedule-native-input {
+    width: 100%;
+    height: 40px;
+    padding: 8px 11px;
+    border: 1px solid #d9e0d6;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--foreground);
+    font: inherit;
+}
+
+.toolkit-root .schedule-time-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+@media (max-width: 700px) {
+    .toolkit-root .schedule-toolbar {
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+    }
+
+    .toolkit-root .schedule-week-label {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        justify-content: flex-start;
+    }
+
+    .toolkit-root .schedule-week-navigation {
+        grid-row: 2;
+    }
+
+    .toolkit-root .schedule-toolbar > .ant-btn {
+        grid-column: 2;
+        grid-row: 2;
+    }
+}
+
 @media (max-width: 991px) {
     .toolkit-root .workspace {
         margin-left: 74px;
